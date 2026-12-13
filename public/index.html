@@ -811,6 +811,15 @@ function presShow(){const p=find(pres.ids[pres.i]);if(!p){presClose();return}con
 function presOpen(ids){if(!ids.length){toast("No hay vídeos que presentar");return}pres={ids,i:0,play:false};$("#presov").classList.add("open");presShow();try{const e=document.documentElement;if(e.requestFullscreen)e.requestFullscreen().catch(()=>{})}catch(x){}}
 function presClose(){pres=null;const o=$("#presov");o.classList.remove("open");o.innerHTML="";try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}catch(x){}}
 function presNav(d){if(!pres)return;pres.i=(pres.i+d+pres.ids.length)%pres.ids.length;pres.play=false;presShow()}
+/* Presentación: deslizar con el dedo para pasar de vídeo, como en Fotos */
+function presMove(x,anim){document.querySelectorAll("#presov .pb,#presov .pi").forEach(e=>{e.style.transition=anim?"transform .24s cubic-bezier(.2,.8,.2,1)":"none";e.style.transform=x?`translateX(${x}px)`:""})}
+(()=>{const o=document.getElementById("presov");if(!o)return;let s=null,busy=false;
+ o.addEventListener("touchstart",e=>{if(!pres||busy||e.touches.length!==1||pres.ids.length<2||pres.play||e.target.closest(".pt button,iframe"))return;const t=e.touches[0];s={x:t.clientX,y:t.clientY,t:Date.now(),h:null,dx:0}},{passive:true});
+ o.addEventListener("touchmove",e=>{if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;if(s.h===null){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;s.h=Math.abs(dx)>Math.abs(dy);if(!s.h){s=null;return}}e.preventDefault();s.dx=dx;presMove(dx,false)},{passive:false});
+ o.addEventListener("touchend",()=>{if(!s)return;const g=s;s=null;if(!g.h)return;const dx=g.dx,w=o.clientWidth,v=Math.abs(dx)/Math.max(1,Date.now()-g.t);
+  if(Math.abs(dx)>w*.2||(v>.45&&Math.abs(dx)>30)){const d=dx<0?1:-1;busy=true;presMove(-d*w,true);setTimeout(()=>{if(pres){presNav(d);presMove(d*w,false);requestAnimationFrame(()=>requestAnimationFrame(()=>presMove(0,true)))}busy=false},240)}else presMove(0,true)});
+ o.addEventListener("touchcancel",()=>{if(s){s=null;presMove(0,true)}});
+})();
 function skeleton(){return `<div class="skel"><i style="height:34px;width:60%"></i><i style="height:230px"></i><i style="height:18px;width:40%"></i><div class="grid"><i style="height:150px"></i><i style="height:150px"></i><i style="height:150px"></i></div></div>`}
 let heroT=null,heroI=0;
 function heroList(){const r=recs(),ids=EX.hero&&Array.isArray(EX.hero.ids)?EX.hero.ids:[];let l=ids.length?r.filter(p=>ids.includes(p.id)):r;if(!l.length)l=r;const f=l.find(p=>p.star);return f?[f].concat(l.filter(p=>p!==f)):l}
