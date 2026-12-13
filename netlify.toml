@@ -1,0 +1,17 @@
+# Netlify publica la carpeta public tal cual (no hay paso de compilación).
+[build]
+  publish = "public"
+
+# El service worker y la página siempre frescos, para que los cambios lleguen enseguida.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache"
