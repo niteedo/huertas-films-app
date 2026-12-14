@@ -641,6 +641,27 @@ main.swiping{position:relative;z-index:2;background:var(--bg);min-height:100vh;b
 .pce-t .th{border-radius:7px}
 .pce-n b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pce-n small{display:block;font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Presentación: barras de progreso, portada y final */
+#presov .pbars{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:16px;right:16px;z-index:6;display:flex;gap:4px}
+#presov .pbars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28)}
+#presov .pbars i.on{background:#fff}
+#presov .pt{top:calc(env(safe-area-inset-top,0px) + 20px)}
+#presov .pbg{position:absolute;inset:-60px;background:#111 center/cover;filter:blur(40px) brightness(.42) saturate(1.2)}
+#presov .pcover{margin:auto 0;width:min(560px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;position:relative}
+#presov .plogo{width:76px;height:76px;border-radius:20px;object-fit:cover;margin-bottom:18px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+#presov .pmono{display:grid;place-items:center;background:#fff;color:#000;font-weight:800;font-size:27px;letter-spacing:.02em}
+#presov .pbrand{font-weight:700;opacity:.75;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+#presov .pcover h2{font-size:clamp(40px,10vw,76px);margin:10px 0 10px}
+#presov .ptag{opacity:.8;font-size:17px;margin:0 0 18px}
+#presov .pcover .pm{justify-content:center}
+#presov .pgo{display:inline-flex;align-items:center;gap:4px;margin-top:14px;height:52px;padding:0 22px 0 28px;border-radius:999px;font:700 17px/1 inherit;font-family:inherit;background:#fff;color:#000;border:0;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#presov .pgo:active{transform:scale(.97)}
+#presov .pcontact{display:flex;flex-direction:column;gap:10px;width:100%;max-width:360px;margin:4px 0 22px}
+#presov .pcontact a{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 16px;border-radius:14px;background:rgba(255,255,255,.13);color:#fff;font-weight:600;font-size:16px;text-decoration:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#presov .pcontact a:active{background:rgba(255,255,255,.22)}
+#presov .pcover .acts{justify-content:center;gap:10px;flex-wrap:wrap}
+#presov .pcover .btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.22);height:46px;border-radius:999px;padding:0 20px}
+#presov .pcover .btn.pri{background:#fff;color:#000;border-color:#fff}
 </style>
 <div class="app">
 <aside class="side">
@@ -875,10 +896,22 @@ function initLoops(root){(root||document).querySelectorAll(".astrip.loop").forEa
 function artistCard(n,s,r,mine){const dt=r.map(p=>p.pub).filter(Boolean).sort(),first=dt[0],last=dt[dt.length-1];
  return `<section class="sec"><div class="acard" style="--ac:${acol(n)}"><div class="ah"><span class="av">${esc(ini(n))}</span><div><b>${esc(n)}</b><small>Huertas Films · ${r.length} videoclip${r.length===1?"":"s"}</small></div><button class="btn sm" type="button" data-acopy="${esc(s)}" aria-label="Copiar resumen" title="Copiar resumen">${I("copy",16)}<span class="lbl">Copiar resumen</span></button></div>${r.length?stripHTML(r):""}<div class="ast"><div><small>Desde</small><b>${first?fmt(first):"–"}</b></div><div><small>Último</small><b>${last?fmt(last):"–"}</b></div><div><small>Facturado</small><b>${eur(sum(mine,()=>true))}</b></div></div></div></section>`}
 let pres=null;
-function presShow(){const p=find(pres.ids[pres.i]);if(!p){presClose();return}const id=yid(p.yt),n=pres.ids.length,v=vw(id);
+function presInfo(){const b=EX.pres||{},is=EX.issuer||{};return{name:b.name||is.name||"Huertas Films",tag:b.tag||"",phone:b.phone||is.phone||"",email:b.email||is.email||"",web:b.web||"",ig:b.ig||"",logo:(EX.brand&&EX.brand.logo)||""}}
+function presShow(){const n=pres.ids.length,i=pres.i,ps=pres.ids.map(find).filter(Boolean),tv=viewsOf(ps),bi=presInfo();
+ const bars=`<div class="pbars" aria-hidden="true">${pres.ids.map((_,k)=>`<i class="${i>=k?"on":""}"></i>`).join("")}</div>`;
+ const top=(ctr,extra)=>`<div class="pt"><span>${ctr}</span><span style="display:flex;gap:8px">${extra||""}<button class="btn sm" type="button" data-pclose="1" aria-label="Salir">${I("x",16)}Salir</button></span></div>`;
+ if(i<0||i>=n){
+  const logo=bi.logo?`<img class="plogo" src="${esc(bi.logo)}" alt="">`:`<span class="plogo pmono">${esc(bi.name.split(/\s+/).filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase())}</span>`;
+  const f=ps.find(x=>yid(x.yt)),bg=f?`<div class="pbg" style="background-image:url('https://i.ytimg.com/vi/${yid(f.yt)}/hqdefault.jpg')"></div>`:`<div class="pbg"></div>`;
+  const meta=`<div class="pm"><span>${n} vídeo${n===1?"":"s"}</span>${tv?`<span class="pv">${vwShort(tv)} visualizaciones</span>`:""}</div>`;
+  if(i<0){$("#presov").innerHTML=bg+bars+top("")+`<div class="pst"><div class="pcover">${logo}<div class="pbrand">${esc(bi.name)}</div><h2>${esc(pres.name||"Portfolio")}</h2>${bi.tag?`<p class="ptag">${esc(bi.tag)}</p>`:""}${meta}<button class="pgo" type="button" data-pnav="1">Empezar${I("chev",18)}</button></div></div>`;return}
+  const web=bi.web?(/^https?:/i.test(bi.web)?bi.web:"https://"+bi.web):"",ig=bi.ig.trim().replace(/^@/,"").replace(/^https?:\/\/(www\.)?instagram\.com\//i,"").replace(/[/?].*$/,"");
+  const ct=[bi.phone?`<a href="tel:${esc(bi.phone.replace(/[^\d+]/g,""))}">${esc(bi.phone)}</a>`:"",bi.email?`<a href="mailto:${esc(bi.email)}">${esc(bi.email)}</a>`:"",web?`<a href="${esc(web)}" target="_blank" rel="noopener noreferrer">${esc(bi.web.replace(/^https?:\/\//i,"").replace(/\/$/,""))}</a>`:"",ig?`<a href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener noreferrer">@${esc(ig)}</a>`:""].join("");
+  $("#presov").innerHTML=bg+bars+top("")+`<div class="pst"><div class="pcover">${logo}<h2>Gracias</h2><p class="ptag">${esc(bi.name)}${bi.tag?" · "+esc(bi.tag):""}</p>${meta}${ct?`<div class="pcontact">${ct}</div>`:""}<div class="acts"><button class="btn" type="button" data-pnav="1">Volver a empezar</button><button class="btn pri" type="button" data-pclose="1">Salir</button></div></div></div>`;return}
+ const p=find(pres.ids[i]);if(!p){presClose();return}const id=yid(p.yt),v=vw(id);
  const media=pres.play&&id?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`${thumb(p)}<button class="pz l" type="button" data-pnav="-1" aria-label="Anterior"></button><button class="pz r" type="button" data-pnav="1" aria-label="Siguiente"></button>`;
  const meta=[id?`<span class="pv" data-yv="${id}"${v==null?" hidden":""}>${v==null?"":fmtViews(v)}</span>`:"",p.pub?`<span>${fmt(p.pub)}</span>`:""].filter(Boolean).join("");
- $("#presov").innerHTML=`<div class="pt"><span>${pres.i+1} / ${n}</span><span style="display:flex;gap:8px">${id?`<button class="btn sm" type="button" data-pplay="1">${I("play",16)}${pres.play?"Ocultar vídeo":"Ver vídeo"}</button>`:""}<button class="btn sm" type="button" data-pclose="1" aria-label="Salir">${I("x",16)}Salir</button></span></div><div class="pst"><div class="pb">${media}</div><div class="pi"><div class="pa">${names(p).map(esc).join(" ft ")}</div><h2>${esc(p.title)}</h2>${meta?`<div class="pm">${meta}</div>`:""}${p.desc?`<p class="pd">${esc(p.desc)}</p>`:""}</div></div>`}
+ $("#presov").innerHTML=bars+top(`${i+1} / ${n}`,id?`<button class="btn sm" type="button" data-pplay="1">${I("play",16)}${pres.play?"Ocultar vídeo":"Ver vídeo"}</button>`:"")+`<div class="pst"><div class="pb">${media}</div><div class="pi"><div class="pa">${names(p).map(esc).join(" ft ")}</div><h2>${esc(p.title)}</h2>${meta?`<div class="pm">${meta}</div>`:""}${p.desc?`<p class="pd">${esc(p.desc)}</p>`:""}</div></div>`}
 /* Visualizaciones de YouTube: usa la clave que el usuario guarda en Ajustes (EX.ytKey) */
 const ytViews=(()=>{try{const c=JSON.parse(localStorage.getItem("hf-ytviews")||"{}");return c.t&&Date.now()-c.t<6*3600e3?c.v||{}:{}}catch(e){return{}}})();let ytWarned=false;
 function fmtViews(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")+(n===1?" visualización":" visualizaciones")}
@@ -887,12 +920,12 @@ async function ytLoad(ids){const key=(EX&&EX.ytKey)||window.HF_YT_KEY;const need
  try{for(let k=0;k<need.length;k+=50){const ch=need.slice(k,k+50),r=await fetch("https://www.googleapis.com/youtube/v3/videos?part=statistics&id="+ch.join(",")+"&key="+encodeURIComponent(key));const j=await r.json();if(j.error)throw new Error(j.error.message||r.status);(j.items||[]).forEach(x=>{ytViews[x.id]=+x.statistics.viewCount||0});ch.forEach(i=>{if(ytViews[i]==null)ytViews[i]=-1})}
   try{localStorage.setItem("hf-ytviews",JSON.stringify({t:Date.now(),v:ytViews}))}catch(e){}
   document.querySelectorAll("[data-yv]").forEach(e=>{const v=vw(e.dataset.yv);if(v!=null){if(e.dataset.yf==="s")e.innerHTML=I("play",10)+vwShort(v);else e.textContent=fmtViews(v);e.hidden=false}});
-  if(location.hash==="#portfolio")render(1)}
+  if(location.hash==="#portfolio")render(1);if(pres&&(pres.i<0||pres.i>=pres.ids.length))presShow()}
  catch(e){ytFail=Date.now();console.warn("Visualizaciones de YouTube:",e.message);if(!ytWarned){ytWarned=true;toast("No se pudieron cargar las visualizaciones de YouTube")}}
  finally{ytBusy=false}}
-function presOpen(ids,st,nm){if(!ids.length){toast("No hay vídeos que presentar");return}pres={ids,i:Math.min(Math.max(0,st|0),ids.length-1),play:false,name:nm||""};$("#presov").classList.add("open");presShow();ytLoad(ids.map(i=>{const x=find(i);return x?yid(x.yt):""}));try{const e=document.documentElement;if(e.requestFullscreen)e.requestFullscreen().catch(()=>{})}catch(x){}}
+function presOpen(ids,st,nm){if(!ids.length){toast("No hay vídeos que presentar");return}pres={ids,i:st==null?-1:Math.min(Math.max(0,st|0),ids.length-1),play:false,name:nm||""};$("#presov").classList.add("open");presShow();ytLoad(ids.map(i=>{const x=find(i);return x?yid(x.yt):""}));try{const e=document.documentElement;if(e.requestFullscreen)e.requestFullscreen().catch(()=>{})}catch(x){}}
 function presClose(){pres=null;const o=$("#presov");o.classList.remove("open");o.innerHTML="";try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}catch(x){}}
-function presNav(d){if(!pres)return;pres.i=(pres.i+d+pres.ids.length)%pres.ids.length;pres.play=false;presShow()}
+function presNav(d){if(!pres)return;const m=pres.ids.length+2;pres.i=((pres.i+1+d)%m+m)%m-1;pres.play=false;presShow()}
 /* Portfolio: mantener pulsado un vídeo empieza la selección (como en Fotos) */
 let lpT=null,lpAt=0,lpXY=null;
 document.addEventListener("touchstart",e=>{const c=e.target.closest&&e.target.closest("[data-pcard]");clearTimeout(lpT);if(!c||pk||document.body.classList.contains("client"))return;lpXY=[e.touches[0].clientX,e.touches[0].clientY];lpT=setTimeout(()=>{lpAt=Date.now();pk=new Set([c.dataset.pcard]);rv.pkEdit=null;try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}render(1)},480)},{passive:true});
@@ -1163,6 +1196,7 @@ function vAjustes(){
  ${window.hfAccount?window.hfAccount():""}
  ${sec("palette","Apariencia","Elige el aspecto de la app. Automático sigue el del dispositivo.",`<div class="seg">${[["auto","Automático"],["light","Claro"],["dark","Oscuro"]].map(x=>`<button data-theme="${x[0]}" class="${th===x[0]?"on":""}">${x[1]}</button>`).join("")}</div>`)}
  ${sec("star","Marca Huertas Films","Pon tu logo y el color de acento de la app: botones, selecciones y accesos directos.",`<div class="mu" style="font-weight:600;font-size:13.5px">Color de acento</div><div class="swatches">${BRANDS.map(b=>`<button type="button" data-acc="${b[0]}" class="${(EX.brand.accent||"")===b[0]?"on":""}" style="--c:${b[0]||"#0E141B"}" aria-label="${b[1]}" title="${b[1]}"></button>`).join("")}</div><div class="mu" style="font-weight:600;font-size:13.5px;margin-top:18px">Logo</div><div class="acts" style="margin-top:8px"><label class="btn sm" style="cursor:pointer">${I("upl",16)}Subir logo<input type="file" id="logo-in" accept="image/*" hidden></label>${EX.brand.logo?`<button class="btn sm" type="button" id="logo-del">Quitar logo</button>`:""}</div><p class="mu" style="font-size:12.5px;margin:8px 0 0">Mejor una imagen cuadrada. Se ajusta sola a un tamaño pequeño y se guarda con tus datos.</p>`)}
+ ${sec("screen","Presentación","Lo que sale en la portada y en la diapositiva final del modo presentación. El teléfono y el correo salen de tus datos de facturación si los dejas vacíos.",`<label for="pr-name">Nombre</label><input id="pr-name" value="${esc((EX.pres||{}).name||"")}" placeholder="${esc(EX.issuer.name||"Huertas Films")}"><label for="pr-tag">Frase</label><input id="pr-tag" value="${esc((EX.pres||{}).tag||"")}" placeholder="Videoclips y piezas audiovisuales"><div class="two"><div><label for="pr-tel">Teléfono</label><input id="pr-tel" type="tel" value="${esc((EX.pres||{}).phone||"")}" placeholder="${esc(EX.issuer.phone||"")}"></div><div><label for="pr-mail">Correo</label><input id="pr-mail" type="email" value="${esc((EX.pres||{}).email||"")}" placeholder="${esc(EX.issuer.email||"")}"></div></div><div class="two"><div><label for="pr-web">Web</label><input id="pr-web" value="${esc((EX.pres||{}).web||"")}" placeholder="huertasfilms.com" autocapitalize="off"></div><div><label for="pr-ig">Instagram</label><input id="pr-ig" value="${esc((EX.pres||{}).ig||"")}" placeholder="@huertasfilms" autocapitalize="off"></div></div><div class="acts" style="margin-top:14px"><button class="btn pri" type="button" id="pr-save">Guardar</button></div>`)}
  ${sec("play","Carrusel de la portada","Los trabajos que van cambiando solos en la portada del Inicio. También puedes quitar o poner uno desde su ficha.",carBody())}
  ${sec("play","Visualizaciones de YouTube","Las visualizaciones del modo presentación ya funcionan con la clave de la app. Solo pega aquí otra clave de la API de YouTube si quieres cambiarla.",`<div class="acts"><input id="ytk" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="AIza…" value="${esc(EX.ytKey||"")}" style="flex:1;min-width:0" aria-label="Clave de la API de YouTube"><button class="btn" type="button" id="ytk-save">Guardar</button></div>`)}
  ${sec("shield","Copia de seguridad","Tus trabajos se guardan en tu cuenta y se sincronizan entre dispositivos. Además puedes guardar una copia aparte.",`<div class="acts"><button class="btn" id="exp">${I("copy")}Descargar copia</button><button class="btn" id="bk-now">${I("shield")}Crear copia ahora</button><button class="btn" id="imp">${I("upl")}Importar copia</button><input type="file" id="impf" accept=".json,.txt" hidden></div>${bkRows()}<p class="meta">Descargar copia guarda todo en un archivo: trabajos, gastos, clientes, contactos de captación, selecciones del portfolio, marca y datos de facturación. Importar copia lo restaura todo desde ese archivo (también acepta copias antiguas, que solo tienen trabajos). Además, la app guarda sola una copia en este dispositivo cada semana y conserva las 4 últimas.</p>`)}
@@ -1296,11 +1330,11 @@ document.addEventListener("click",e=>{
  if(t.closest("#pfv,#pfv2")){pk=new Set();rv.pkEdit=null;render(1);window.scrollTo(0,0);return}
  if(lpAt&&Date.now()-lpAt<450&&t.closest("[data-pk],[data-pcard]")){lpAt=0;return}
  if(b=t.closest("[data-pcard]")){presOpen(pfIds,Math.max(0,pfIds.indexOf(b.dataset.pcard)));return}
- if(b=t.closest("[data-pcol]")){const k=b.dataset.pcol;if(!k){presOpen(recs().filter(p=>p.port!==false).map(p=>p.id),0,"Portfolio");return}const x=SETS.find(y=>y.id===k),ids=setPs(x).map(p=>p.id);if(!ids.length){toast("Esa colección no tiene vídeos");return}presOpen(ids,0,x.name);return}
+ if(b=t.closest("[data-pcol]")){const k=b.dataset.pcol;if(!k){presOpen(recs().filter(p=>p.port!==false).map(p=>p.id),null,"Portfolio");return}const x=SETS.find(y=>y.id===k),ids=setPs(x).map(p=>p.id);if(!ids.length){toast("Esa colección no tiene vídeos");return}presOpen(ids,null,x.name);return}
  if(b=t.closest("[data-ps]")){rv.ps=b.dataset.ps;render(1);return}
  if(t.closest("#pmore")){const w=t.closest(".pmw"),had=w.querySelector(".menu");closeMenus();if(!had)w.insertAdjacentHTML("beforeend",`<div class="menu" role="menu"><button type="button" role="menuitem" id="reel">${I("play",16)}Reproducir seguidos</button><button type="button" role="menuitem" id="pfc">${I("copy",16)}Copiar lista con enlaces</button><button type="button" role="menuitem" id="pgridall">${I("grid",16)}Enseñar en cuadrícula</button></div>`);return}
  if(t.closest("#pgridall")){closeMenus();shown=null;rv.pf="";document.body.classList.add("client");render(1);window.scrollTo(0,0);return}
- if(t.closest("#pkgo2")){if(!pk||!pk.size)return;const ids=[...pk];pk=null;rv.pkEdit=null;render(1);presOpen(ids,0);return}
+ if(t.closest("#pkgo2")){if(!pk||!pk.size)return;const ids=[...pk];pk=null;rv.pkEdit=null;render(1);presOpen(ids,null,"Selección");return}
  if(t.closest("#pks")){if(!pk||!pk.size){toast("Elige al menos un vídeo");return}const ed=rv.pkEdit&&SETS.find(y=>y.id===rv.pkEdit);if(ed){ed.ids=[...pk];psave();pk=null;rv.pkEdit=null;render(1);toast("Colección «"+ed.name+"» guardada");return}
   openModal2("Nueva colección",`<label for="pcn">Nombre</label><input id="pcn" maxlength="40" placeholder="P. ej. Marcas de moda" autocomplete="off"><p class="mu" style="margin:10px 0 0;font-size:13px">${pk.size} vídeo${pk.size===1?"":"s"}, en el orden en que los has elegido.</p>`,f=>{const n=(f.querySelector("#pcn").value||"").trim();if(!n){toast("Escribe un nombre");return false}const ex=SETS.find(y=>y.name.toLowerCase()===n.toLowerCase());if(ex)ex.ids=[...pk];else SETS.push({id:"s"+Date.now().toString(36),name:n,ids:[...pk]});psave();pk=null;rv.pkEdit=null;render(1);toast("Colección «"+n+"» guardada")});return}
  if(b=t.closest("[data-pcedit]")){pcEdit(b.dataset.pcedit);return}
@@ -1348,6 +1382,7 @@ document.addEventListener("click",e=>{
  if(t.closest("#reel")){closeMenus();const ids=pfIds.filter(i=>{const x=find(i);return x&&yid(x.yt)});if(!ids.length){toast("Ningún vídeo con enlace de YouTube");return}reel={ids,i:0};$("#reelov").classList.add("open");reelShow();return}
  if(b=t.closest("[data-dup]")){closeMenus();dupJob(b.dataset.dup);return}
  if(b=t.closest("[data-doc]")){const [k,id]=b.dataset.doc.split(":"),pp=find(id);if(pp)makeDoc(k,[pp],pp.client||pp.payer||names(pp)[0]);return}
+ if(t.closest("#pr-save")){const g=i=>($("#"+i).value||"").trim();EX.pres={name:g("pr-name"),tag:g("pr-tag"),phone:g("pr-tel"),email:g("pr-mail"),web:g("pr-web"),ig:g("pr-ig")};psave();toast("Datos de la presentación guardados");return}
  if(t.closest("#iss-save")){const g=i=>($("#"+i).value||"").trim();EX.issuer={name:g("iss-name"),nif:g("iss-nif"),address:g("iss-addr"),email:g("iss-mail"),phone:g("iss-tel"),iban:g("iss-iban"),iva:g("iss-iva"),irpf:g("iss-irpf")};psave();toast("Datos guardados");return}
  if(b=t.closest("#cl-save")){const g=i=>($("#"+i).value||"").trim();EX.clients[b.dataset.k]={name:b.dataset.n,nif:g("cl-nif"),address:g("cl-addr"),email:g("cl-mail")};psave();toast("Datos del cliente guardados");return}
  if(b=t.closest("#cl-fact")){const c=clientsList().find(x=>x.k===b.dataset.k);if(c)makeDoc("Factura",c.l.filter(x=>x.rec&&+x.price>0&&!x.paid),c.n);return}
