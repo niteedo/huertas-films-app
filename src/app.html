@@ -681,6 +681,10 @@ main.swiping{position:relative;z-index:2;background:var(--bg);min-height:100vh;b
 @media(max-width:860px){.tabsx .seg{display:flex;width:100%;box-sizing:border-box}.tabsx .seg button{flex:1 1 auto;padding-left:4px;padding-right:4px;font-size:13.5px;min-width:0}}
 @media(max-width:860px){.tabsx{flex:1 0 100%}}
 .phf::after{display:none}
+.hedit{display:flex;justify-content:center;margin:30px 0 8px}.hedit .btn{display:inline-flex;align-items:center;gap:8px}
+.hblk>.banner,.hblk>.hk,.hblk>.hero,.hblk>.empty{margin-bottom:18px}
+.pce-r.hor{grid-template-columns:30px minmax(0,1fr) auto;padding:8px 12px 8px 4px}
+.tg{position:relative;display:inline-block;width:51px;height:31px;flex:none}.tg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:1}.tg i{position:absolute;inset:0;border-radius:31px;background:var(--line,#ccc);transition:background .2s}.tg i::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:transform .2s}.tg input:checked+i{background:#34c759}.tg input:checked+i::after{transform:translateX(20px)}
 .tli .thadd,.astrip .thadd{width:28px;height:28px;font-size:20px}
 .hk{margin:0 0 14px}.hk .seg{display:flex;width:100%;box-sizing:border-box}.hk .seg button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .thadd{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:34px;font-weight:300;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgba(255,255,255,.25)}
@@ -990,21 +994,27 @@ function heroStart(){clearInterval(heroT);heroT=null;const h=document.querySelec
 function heroToggle(id){const r=recs(),cur=new Set(heroList().map(p=>p.id));if(cur.has(id)){if(cur.size<2){toast("Tiene que quedar al menos un vídeo");return}cur.delete(id)}else cur.add(id);EX.hero={ids:cur.size===r.length?[]:[...cur]};psave();heroI=0;render(1)}
 function carBody(){const r=recs(),cur=new Set(heroList().map(p=>p.id)),all=cur.size===r.length;return `<p class="mu" style="margin:0 0 12px"><b>${all?"Todos los realizados":cur.size+" de "+r.length}</b> en la portada. Toca un vídeo para quitarlo o ponerlo.</p><div class="chips">${r.map(p=>`<button type="button" class="chp${cur.has(p.id)?" on":""}" data-hc="${p.id}" aria-pressed="${cur.has(p.id)}">${cur.has(p.id)?I("check",14):""}<span>${esc(p.title)}</span></button>`).join("")}</div>${all?"":`<div class="acts" style="margin-top:12px"><button type="button" class="btn sm" id="hp-all">Poner todos</button></div>`}`}
 function vInicio(){noMoney=true;try{return vInicio0()}finally{noMoney=false}}
+const HSEC=[["avisos","Avisos"],["modo","Vídeo / Fotografía"],["destacado","Trabajo destacado"],["ultimos","Últimos trabajos"],["proximos","Próximos rodajes y sesiones"]];
+function hOrder(){const c=EX.home||{},o=(c.order||[]).filter(k=>HSEC.some(x=>x[0]===k));HSEC.forEach(x=>{if(!o.includes(x[0]))o.push(x[0])});return{o,hide:c.hide||[]}}
 function vInicio0(){
  const a=act(),r=recs(),pe=a.filter(p=>!p.rec),al=alertsOf().concat(cobroAlerts(),leadAlerts()),bh=alertsOf().length?"#pendientes":cobroAlerts().length?"#economia":"#captacion";
- const f=r.find(p=>p.star)||r[0];
  const nextAll=pe.filter(p=>stg(p)==="rodaje").sort((x,y)=>(x.shoot||"9").localeCompare(y.shoot||"9"));
- let h=`<div class="hd"><h1>Proyectos audiovisuales</h1><p class="sub">${r.length} realizados y ${pe.length} en curso.</p></div>${al.length?`<a class="banner" href="${bh}"><b>${al.length} aviso${al.length>1?"s":""}</b><span class="mu">${al.slice(0,3).map(x=>esc(x.p.title)+": "+x.t.toLowerCase()).join(" · ")}</span><span class="btn sm">Ver</span></a>`:""}`;
- if(!f)return h+`<div class="empty">Aún no hay trabajos realizados. Usa Nuevo trabajo para añadir el primero.</div>`;
+ const head=`<div class="hd"><h1>Proyectos audiovisuales</h1><p class="sub">${r.length} realizados y ${pe.length} en curso.</p></div>`,org=`<div class="hedit"><button type="button" class="btn" id="h-org">${I("list",16)}Organizar inicio</button></div>`;
+ if(!r.length&&!pe.length)return head+`<div class="empty">Aún no hay trabajos. Usa Nuevo trabajo para añadir el primero.</div>`;
  const fr2=r.filter(isF),hasF=a.some(isF),fm=rv.hk==="foto"&&hasF,next=nextAll.filter(p=>fm?isF(p):!isF(p)).slice(0,3);
- if(hasF)h+=`<div class="hk"><div class="seg"><button type="button" data-hk="" class="${fm?"":"on"}">${I("play",16)}Vídeo</button><button type="button" data-hk="foto" class="${fm?"on":""}">${I("camera",16)}Fotografía</button></div></div>`;
  const vr=r.filter(p=>!isF(p)),hl=fm?fr2.slice(0,8):heroList().filter(p=>!isF(p));if(heroI>=hl.length)heroI=0;
- const sec2=fm?(fr2.length>1?`<section class="sec"><div class="sh"><h2>Últimas fotografías</h2><a href="#fotografia">Ver todas</a></div>${phCards(fr2.slice(1,9))}</section>`:""):"";
- if(!hl.length)h+=`<div class="empty">Aún no hay sesiones de fotos entregadas.</div>`;else h+=`<div class="hero car" role="region" aria-roledescription="carrusel" aria-label="Trabajos destacados">${hl.map((x,k)=>`<a class="sl${k===heroI?" on":""}" href="#v-${x.id}" aria-hidden="${k===heroI?"false":"true"}" tabindex="${k===heroI?0:-1}">${thumb(x)}<div class="in"><small>${esc(x.artist)}</small><h2>${esc(x.title)}</h2><p>${esc(x.desc||"")}</p></div></a>`).join("")}${hl.length>1?`<button class="nv l" type="button" data-hero="-1" aria-label="Anterior">${I("back",20)}</button><button class="nv r" type="button" data-hero="1" aria-label="Siguiente">${I("back",20)}</button>`:""}</div>`;
- h+=`${fm?sec2:`<section class="sec"><div class="sh"><h2>Últimos trabajos</h2><span><a href="#portfolio">Portfolio</a> &nbsp; <a href="#realizados">Ver todos</a></span></div>${grid(vr.filter(p=>p!==hl[0]).slice(0,8))}</section>`}`;
- if(next.length)h+=`<section class="sec"><div class="sh"><h2>${fm?"Próximas sesiones":"Próximos rodajes"}</h2><a href="#pendientes">Ver pendientes</a></div><div class="list">${next.map(shootRow).join("")}</div></section>`;
-
- return h}
+ const B={
+  avisos:()=>al.length?`<a class="banner" href="${bh}"><b>${al.length} aviso${al.length>1?"s":""}</b><span class="mu">${al.slice(0,3).map(x=>esc(x.p.title)+": "+x.t.toLowerCase()).join(" · ")}</span><span class="btn sm">Ver</span></a>`:"",
+  modo:()=>hasF?`<div class="hk"><div class="seg"><button type="button" data-hk="" class="${fm?"":"on"}">${I("play",16)}Vídeo</button><button type="button" data-hk="foto" class="${fm?"on":""}">${I("camera",16)}Fotografía</button></div></div>`:"",
+  destacado:()=>!hl.length?(fm?`<div class="empty">Aún no hay sesiones de fotos entregadas.</div>`:""):`<div class="hero car" role="region" aria-roledescription="carrusel" aria-label="Trabajos destacados">${hl.map((x,k)=>`<a class="sl${k===heroI?" on":""}" href="#v-${x.id}" aria-hidden="${k===heroI?"false":"true"}" tabindex="${k===heroI?0:-1}">${thumb(x)}<div class="in"><small>${esc(x.artist)}</small><h2>${esc(x.title)}</h2><p>${esc(x.desc||"")}</p></div></a>`).join("")}${hl.length>1?`<button class="nv l" type="button" data-hero="-1" aria-label="Anterior">${I("back",20)}</button><button class="nv r" type="button" data-hero="1" aria-label="Siguiente">${I("back",20)}</button>`:""}</div>`,
+  ultimos:()=>fm?(fr2.length>1?`<section class="sec"><div class="sh"><h2>Últimas fotografías</h2><a href="#fotografia">Ver todas</a></div>${phCards(fr2.slice(1,9))}</section>`:""):(vr.length>1?`<section class="sec"><div class="sh"><h2>Últimos trabajos</h2><span><a href="#portfolio">Portfolio</a> &nbsp; <a href="#realizados">Ver todos</a></span></div>${grid(vr.filter(p=>p!==hl[0]).slice(0,8))}</section>`:""),
+  proximos:()=>next.length?`<section class="sec"><div class="sh"><h2>${fm?"Próximas sesiones":"Próximos rodajes"}</h2><a href="#pendientes">Ver pendientes</a></div><div class="list">${next.map(shootRow).join("")}</div></section>`:""
+ };
+ const {o,hide}=hOrder();
+ return head+o.filter(k=>!hide.includes(k)).map(k=>{const x=B[k]();return x?`<div class="hblk" data-hs="${k}">${x}</div>`:""}).join("")+org}
+function hOrg(){const {o,hide}=hOrder(),nm=k=>HSEC.find(x=>x[0]===k)[1];
+ openModal2("Organizar inicio",`<p class="mu" style="margin:0 0 10px;font-size:13px">Arrastra ≡ para cambiar el orden. Desactiva las secciones que no quieras ver.</p><div class="pce-l">${o.map(k=>`<div class="pce-r hor" data-id="${k}"><span class="pce-h" aria-hidden="true">≡</span><span class="pce-n"><b>${nm(k)}</b></span><label class="tg"><input type="checkbox" data-hon${hide.includes(k)?"":" checked"} aria-label="Mostrar ${nm(k)}"><i></i></label></div>`).join("")}</div><div class="acts" style="margin-top:14px"><button type="button" class="btn" id="h-reset">Orden original</button></div>`,
+ f=>{const rows=[...f.querySelectorAll(".pce-r")];EX.home={order:rows.map(r=>r.dataset.id),hide:rows.filter(r=>!r.querySelector("[data-hon]").checked).map(r=>r.dataset.id)};psave();render(1);toast("Inicio organizado")})}
 
 function linkTxt(u){const h=(()=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}})();return /youtu/.test(h)?"Ver en YouTube":/instagram/.test(h)?"Ver en Instagram":/pixieset/.test(h)?"Abrir galería en Pixieset":/vimeo/.test(h)?"Ver en Vimeo":h?"Abrir "+h:"Abrir enlace"}
 function phCards(l){return `<div class="phs">${l.map(p=>{const h=(()=>{try{return new URL(p.yt).hostname.replace(/^www\./,"").split(".").slice(-2,-1)[0]}catch(e){return""}})();return `<a class="phs-c" href="#v-${p.id}"><span class="phs-i">${p.cover?`<img src="${esc(p.cover)}" alt="" loading="lazy">`:`<span class="phs-e"><span class="thadd" role="button" tabindex="0" data-phpick="${p.id}" aria-label="Añadir fotos a ${esc(p.title)}">+</span></span>`}${h?`<span class="phs-b">${esc(h.charAt(0).toUpperCase()+h.slice(1))}</span>`:""}</span><span class="phs-x"><b>${esc(p.title)}</b><small>${esc(p.artist)}${p.pub||p.shoot?" · "+fmt(p.pub||p.shoot):""}</small>${chip(p)}</span></a>`}).join("")}</div>`}
@@ -1383,6 +1393,8 @@ document.addEventListener("click",e=>{
  if(b=t.closest(".js-add")){openForm(null,null,location.hash==="#fotografia"?{kind:"foto"}:undefined);return}
  if(b=t.closest("#f .kseg [data-kind]")){$("#f-kind").value=b.dataset.kind;kindVis();$("#f").dataset.dirty=1;return}
  if(t.closest("#ph-new")){openForm(null,null,{kind:"foto"});return}
+ if(t.closest("#h-org")){hOrg();return}
+ if(t.closest("#h-reset")){EX.home={};psave();closeModal2&&closeModal2();render(1);toast("Orden original");return}
  if(b=t.closest("[data-hk]")){rv.hk=b.dataset.hk;heroI=0;render(1);return}
  if(b=t.closest("[data-phpick]")){e.preventDefault();phPick(b.dataset.phpick);return}
  if(b=t.closest("[data-phv]")){const[j,i]=b.dataset.phv.split("|");phOpen(j,+i);return}
