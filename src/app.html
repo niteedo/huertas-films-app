@@ -681,10 +681,26 @@ main.swiping{position:relative;z-index:2;background:var(--bg);min-height:100vh;b
 @media(max-width:860px){.tabsx .seg{display:flex;width:100%;box-sizing:border-box}.tabsx .seg button{flex:1 1 auto;padding-left:4px;padding-right:4px;font-size:13.5px;min-width:0}}
 @media(max-width:860px){.tabsx{flex:1 0 100%}}
 .phf::after{display:none}
-.hedit{display:flex;justify-content:center;margin:30px 0 8px}.hedit .btn{display:inline-flex;align-items:center;gap:8px}
+.hedit{display:flex;flex-direction:column;align-items:center;gap:6px;margin:30px 0 8px}.hedit small{font-size:12.5px}
+#hgrid .hblk{position:relative;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .hblk>.banner,.hblk>.hk,.hblk>.hero,.hblk>.empty{margin-bottom:18px}
-.pce-r.hor{grid-template-columns:30px minmax(0,1fr) auto;padding:8px 12px 8px 4px}
-.tg{position:relative;display:inline-block;width:51px;height:31px;flex:none}.tg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:1}.tg i{position:absolute;inset:0;border-radius:31px;background:var(--line,#ccc);transition:background .2s}.tg i::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:transform .2s}.tg input:checked+i{background:#34c759}.tg input:checked+i::after{transform:translateX(20px)}
+#hgrid .hblk>.sec{margin-bottom:26px}#hgrid .hblk:first-child>.sec{margin-top:4px}body.hed #hgrid .hblk>.sec{margin-top:4px;margin-bottom:12px}
+.hblk.hoff,.hblk.hemp,.hx,.hlab,.hbar{display:none}
+body.hed .hblk.hoff,body.hed .hblk.hemp{display:block}
+body.hed .hblk{border-radius:20px;padding:26px 8px 2px;margin:0 -8px 12px;background:var(--sf2);touch-action:none;animation:hj .32s ease-in-out infinite alternate}
+body.hed .hblk:nth-child(2n){animation-delay:-.16s}
+body.hed .hblk *{pointer-events:none}
+body.hed .hblk .hx{pointer-events:auto}
+body.hed .hblk.hoff>*:not(.hx):not(.hlab){opacity:.35}
+body.hed .hblk.hemp{padding-bottom:16px}
+body.hed .hx{display:grid;place-items:center;position:absolute;top:-8px;left:-6px;z-index:2;width:28px;height:28px;border-radius:50%;border:0;background:#8e8e93;color:#fff;font-size:20px;line-height:1;padding:0}
+body.hed .hoff .hx{background:#34c759}
+body.hed .hlab{display:block;position:absolute;top:6px;left:30px;right:10px;font-size:12px;font-weight:600;color:var(--mu)}
+body.hed .hblk.hdrag{animation:none;z-index:5;box-shadow:0 18px 40px rgba(0,0,0,.35);scale:1.03;transition:scale .15s}
+body.hed .hbar{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:calc(env(safe-area-inset-top) + 8px);z-index:20;margin:0 0 14px;padding:10px 10px 10px 16px;border-radius:16px;background:var(--sf);box-shadow:0 8px 24px rgba(0,0,0,.18);font-weight:600}
+body.hed .hedit{display:none}
+@keyframes hj{from{rotate:-.35deg}to{rotate:.35deg}}
+@media(prefers-reduced-motion:reduce){body.hed .hblk{animation:none}}
 .tli .thadd,.astrip .thadd{width:28px;height:28px;font-size:20px}
 .hk{margin:0 0 14px}.hk .seg{display:flex;width:100%;box-sizing:border-box}.hk .seg button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .thadd{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:34px;font-weight:300;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgba(255,255,255,.25)}
@@ -999,7 +1015,7 @@ function hOrder(){const c=EX.home||{},o=(c.order||[]).filter(k=>HSEC.some(x=>x[0
 function vInicio0(){
  const a=act(),r=recs(),pe=a.filter(p=>!p.rec),al=alertsOf().concat(cobroAlerts(),leadAlerts()),bh=alertsOf().length?"#pendientes":cobroAlerts().length?"#economia":"#captacion";
  const nextAll=pe.filter(p=>stg(p)==="rodaje").sort((x,y)=>(x.shoot||"9").localeCompare(y.shoot||"9"));
- const head=`<div class="hd"><h1>Proyectos audiovisuales</h1><p class="sub">${r.length} realizados y ${pe.length} en curso.</p></div>`,org=`<div class="hedit"><button type="button" class="btn" id="h-org">${I("list",16)}Organizar inicio</button></div>`;
+ const head=`<div class="hd"><h1>Proyectos audiovisuales</h1><p class="sub">${r.length} realizados y ${pe.length} en curso.</p></div>`;
  if(!r.length&&!pe.length)return head+`<div class="empty">Aún no hay trabajos. Usa Nuevo trabajo para añadir el primero.</div>`;
  const fr2=r.filter(isF),hasF=a.some(isF),fm=rv.hk==="foto"&&hasF,next=nextAll.filter(p=>fm?isF(p):!isF(p)).slice(0,3);
  const vr=r.filter(p=>!isF(p)),hl=fm?fr2.slice(0,8):heroList().filter(p=>!isF(p));if(heroI>=hl.length)heroI=0;
@@ -1011,10 +1027,33 @@ function vInicio0(){
   proximos:()=>next.length?`<section class="sec"><div class="sh"><h2>${fm?"Próximas sesiones":"Próximos rodajes"}</h2><a href="#pendientes">Ver pendientes</a></div><div class="list">${next.map(shootRow).join("")}</div></section>`:""
  };
  const {o,hide}=hOrder();
- return head+o.filter(k=>!hide.includes(k)).map(k=>{const x=B[k]();return x?`<div class="hblk" data-hs="${k}">${x}</div>`:""}).join("")+org}
-function hOrg(){const {o,hide}=hOrder(),nm=k=>HSEC.find(x=>x[0]===k)[1];
- openModal2("Organizar inicio",`<p class="mu" style="margin:0 0 10px;font-size:13px">Arrastra ≡ para cambiar el orden. Desactiva las secciones que no quieras ver.</p><div class="pce-l">${o.map(k=>`<div class="pce-r hor" data-id="${k}"><span class="pce-h" aria-hidden="true">≡</span><span class="pce-n"><b>${nm(k)}</b></span><label class="tg"><input type="checkbox" data-hon${hide.includes(k)?"":" checked"} aria-label="Mostrar ${nm(k)}"><i></i></label></div>`).join("")}</div><div class="acts" style="margin-top:14px"><button type="button" class="btn" id="h-reset">Orden original</button></div>`,
- f=>{const rows=[...f.querySelectorAll(".pce-r")];EX.home={order:rows.map(r=>r.dataset.id),hide:rows.filter(r=>!r.querySelector("[data-hon]").checked).map(r=>r.dataset.id)};psave();render(1);toast("Inicio organizado")})}
+ const nm=k=>HSEC.find(x=>x[0]===k)[1];
+ return head+`<div class="hbar"><span>Arrastra las secciones</span><button type="button" class="btn sm pri" id="h-done">Hecho</button></div><div id="hgrid">${o.map(k=>{const x=B[k](),off=hide.includes(k);return `<div class="hblk${off?" hoff":""}${x?"":" hemp"}" data-hs="${k}"><button type="button" class="hx" data-hx="${k}" aria-label="${off?"Mostrar":"Ocultar"} ${nm(k)}">${off?"+":"−"}</button><span class="hlab">${nm(k)}${x?"":" · ahora vacía"}</span>${x}</div>`}).join("")}</div><div class="hedit"><button type="button" class="btn" id="h-ed">Editar inicio</button><small class="mu">o mantén pulsada una sección</small></div>`}
+/* Inicio editable: mantener pulsada una sección la levanta y se puede arrastrar (como los iconos del iPhone) */
+let hT=null,hXY=null,hB=null,hY0=0,hDrag=false,hEnd=0,hCy=0,hAS=null;
+function hEnter(){if(document.body.classList.contains("hed"))return;document.body.classList.add("hed");try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}}
+function hExit(){if(!document.body.classList.contains("hed"))return;document.body.classList.remove("hed");render(1)}
+function hSave(){const g=$("#hgrid");if(!g)return;const bl=[...g.querySelectorAll(".hblk")];EX.home={order:bl.map(b=>b.dataset.hs),hide:bl.filter(b=>b.classList.contains("hoff")).map(b=>b.dataset.hs)};psave()}
+function hStart(b,y){hDrag=true;hB=b;hY0=y;hCy=y-scrollY;b.classList.add("hdrag");clearInterval(hAS);hAS=setInterval(()=>{if(!hDrag)return;const v=hCy<150?-(150-hCy)/6:hCy>innerHeight-170?(hCy-innerHeight+170)/6:0;if(v){window.scrollBy(0,v);hMove(hCy)}},16)}
+function hMove(cy){const b=hB;if(!b)return;hCy=cy;const y=cy+scrollY;
+ const top=b.offsetTop,n=b.nextElementSibling,pv=b.previousElementSibling;let dy=y-hY0;
+ if(n&&dy>n.offsetHeight/2){b.parentNode.insertBefore(n,b);hY0+=b.offsetTop-top;dy=y-hY0}
+ else if(pv&&dy<-pv.offsetHeight/2){b.parentNode.insertBefore(b,pv);hY0+=b.offsetTop-top;dy=y-hY0}
+ b.style.transform=`translateY(${dy}px)`}
+function hStop(){clearTimeout(hT);clearInterval(hAS);hXY=null;if(!hDrag)return;hDrag=false;hEnd=Date.now();if(hB){hB.style.transform="";hB.classList.remove("hdrag")}hB=null;hSave()}
+function hDown(b,x,y){clearTimeout(hT);hXY=[x,y];hT=setTimeout(()=>{hEnter();hStart(b,y+scrollY)},document.body.classList.contains("hed")?160:450)}
+document.addEventListener("touchstart",e=>{const b=e.target.closest&&e.target.closest("#hgrid .hblk");if(!b||e.target.closest(".hx")||e.touches.length>1)return;hDown(b,e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+document.addEventListener("touchmove",e=>{if(hDrag){e.preventDefault();hMove(e.touches[0].clientY);return}if(hXY&&Math.hypot(e.touches[0].clientX-hXY[0],e.touches[0].clientY-hXY[1])>10){clearTimeout(hT);hXY=null}},{passive:false});
+["touchend","touchcancel"].forEach(ev=>document.addEventListener(ev,hStop,{passive:true}));
+document.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;const b=e.target.closest&&e.target.closest("#hgrid .hblk");if(!b||e.target.closest(".hx"))return;if(document.body.classList.contains("hed"))e.preventDefault();hDown(b,e.clientX,e.clientY)});
+document.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;if(hDrag){hMove(e.clientY);return}if(hXY&&Math.hypot(e.clientX-hXY[0],e.clientY-hXY[1])>6){clearTimeout(hT);hXY=null}});
+document.addEventListener("pointerup",e=>{if(e.pointerType==="mouse")hStop()});
+document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest("#hgrid"))e.preventDefault()});
+document.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest("#hgrid");if(!g)return;const x=e.target.closest(".hx");
+ if(x&&document.body.classList.contains("hed")){e.preventDefault();e.stopPropagation();const b=x.closest(".hblk"),off=b.classList.toggle("hoff");x.textContent=off?"+":"−";hSave();return}
+ if(document.body.classList.contains("hed")||Date.now()-hEnd<500){e.preventDefault();e.stopPropagation()}},true);
+addEventListener("hashchange",()=>document.body.classList.remove("hed"));
+
 
 function linkTxt(u){const h=(()=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}})();return /youtu/.test(h)?"Ver en YouTube":/instagram/.test(h)?"Ver en Instagram":/pixieset/.test(h)?"Abrir galería en Pixieset":/vimeo/.test(h)?"Ver en Vimeo":h?"Abrir "+h:"Abrir enlace"}
 function phCards(l){return `<div class="phs">${l.map(p=>{const h=(()=>{try{return new URL(p.yt).hostname.replace(/^www\./,"").split(".").slice(-2,-1)[0]}catch(e){return""}})();return `<a class="phs-c" href="#v-${p.id}"><span class="phs-i">${p.cover?`<img src="${esc(p.cover)}" alt="" loading="lazy">`:`<span class="phs-e"><span class="thadd" role="button" tabindex="0" data-phpick="${p.id}" aria-label="Añadir fotos a ${esc(p.title)}">+</span></span>`}${h?`<span class="phs-b">${esc(h.charAt(0).toUpperCase()+h.slice(1))}</span>`:""}</span><span class="phs-x"><b>${esc(p.title)}</b><small>${esc(p.artist)}${p.pub||p.shoot?" · "+fmt(p.pub||p.shoot):""}</small>${chip(p)}</span></a>`}).join("")}</div>`}
@@ -1393,8 +1432,8 @@ document.addEventListener("click",e=>{
  if(b=t.closest(".js-add")){openForm(null,null,location.hash==="#fotografia"?{kind:"foto"}:undefined);return}
  if(b=t.closest("#f .kseg [data-kind]")){$("#f-kind").value=b.dataset.kind;kindVis();$("#f").dataset.dirty=1;return}
  if(t.closest("#ph-new")){openForm(null,null,{kind:"foto"});return}
- if(t.closest("#h-org")){hOrg();return}
- if(t.closest("#h-reset")){EX.home={};psave();closeModal2&&closeModal2();render(1);toast("Orden original");return}
+ if(t.closest("#h-ed")){hEnter();window.scrollTo({top:0,behavior:"smooth"});return}
+ if(t.closest("#h-done")){hExit();return}
  if(b=t.closest("[data-hk]")){rv.hk=b.dataset.hk;heroI=0;render(1);return}
  if(b=t.closest("[data-phpick]")){e.preventDefault();phPick(b.dataset.phpick);return}
  if(b=t.closest("[data-phv]")){const[j,i]=b.dataset.phv.split("|");phOpen(j,+i);return}
