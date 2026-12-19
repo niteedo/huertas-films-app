@@ -1,5 +1,5 @@
 /* Hace que la app abra sin conexión. Sube VERSION cuando publiques cambios. */
-const VERSION = "hf-12";
+const VERSION = "hf-13";
 const CORE = ["./", "index.html", "fb.js", "fb.css", "config.js", "manifest.webmanifest", "icons/icon-192.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
