@@ -651,6 +651,32 @@ main.swiping{position:relative;z-index:2;background:var(--bg);min-height:100vh;b
 #presov .pcover .acts{justify-content:center;gap:10px;flex-wrap:wrap}
 #presov .pcover .btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.22);height:46px;border-radius:999px;padding:0 20px}
 #presov .pcover .btn.pri{background:#fff;color:#000;border-color:#fff}
+/* Fotografía */
+#f [hidden]{display:none!important}
+.kseg{display:flex;width:100%;margin:2px 0 6px}.kseg button{flex:1}
+.phs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.phs-c{display:block;color:inherit;text-decoration:none}
+.phs-i{position:relative;display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--sf2);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.phs-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phs-e{position:absolute;inset:0;display:grid;place-items:center;color:var(--mu)}
+.phs-b{position:absolute;left:8px;top:8px;height:22px;padding:0 8px;border-radius:999px;display:inline-flex;align-items:center;background:rgba(0,0,0,.55);color:#fff;font-size:11.5px;font-weight:700;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.phs-x{display:block;margin-top:9px}.phs-x b{display:block;font-size:16px;text-transform:uppercase;letter-spacing:-.01em}.phs-x small{display:block;color:var(--mu);margin:2px 0 6px}
+.phs-c:active .phs-i{transform:scale(.98)}
+@media(max-width:600px){.phs{grid-template-columns:1fr 1fr;gap:14px 10px}.phs-x b{font-size:13.5px}.phs-x small{font-size:12px}.phs-i{border-radius:14px}}
+.phh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}.phh b{font-size:17px}.phh .mu{font-size:13px}
+.phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:4px;border-radius:14px;overflow:hidden}
+.phi{position:relative;display:block;aspect-ratio:1;padding:0;border:0;background:var(--sf2);cursor:pointer;overflow:hidden}
+.phi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phadd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--mu);font-size:13px;font-weight:600;border:2px dashed var(--ln);background:none}
+@media(max-width:600px){.phgrid{grid-template-columns:repeat(3,1fr)}}
+#phov{position:fixed;inset:0;z-index:310;background:#000;color:#fff;display:none}
+#phov.open{display:block}
+#phov .pvt{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;right:12px;z-index:5;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+#phov .pvt .btn{background:rgba(0,0,0,.45);color:#fff;border-color:rgba(255,255,255,.25)}
+#phov .pvs{position:absolute;inset:calc(env(safe-area-inset-top,0px) + 56px) 0 calc(env(safe-area-inset-bottom,0px) + 16px);display:grid;place-items:center}
+#phov .pvs img{max-width:100%;max-height:100%;object-fit:contain;transition:filter .2s}
+#phov .pvs img.blur{filter:blur(8px)}
+#phov .pz{position:absolute;top:60px;bottom:0;width:30%;z-index:3;background:none;border:0;cursor:pointer}#phov .pz.l{left:0}#phov .pz.r{right:0}
 </style>
 <div class="app">
 <aside class="side">
@@ -659,6 +685,7 @@ main.swiping{position:relative;z-index:2;background:var(--bg);min-height:100vh;b
  <a class="nv" data-nav="realizados" href="#realizados"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>Realizados<span class="n" id="n-rec"></span></a>
  <a class="nv" data-nav="pendientes" href="#pendientes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Pendientes<span class="n" id="n-pen"></span></a>
  <a class="nv" data-nav="portfolio" href="#portfolio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Portfolio</a>
+ <a class="nv" data-nav="fotografia" href="#fotografia"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Fotografía</a>
  <a class="nv" data-nav="economia" href="#economia"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6.5A7 7 0 1 0 18 17.5"/><path d="M4 10h9M4 14h9"/></svg>Economía</a>
  <a class="nv" data-nav="captacion" href="#captacion"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Captación</a>
  <a class="nv" data-nav="clientes" href="#clientes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5M16 5a3.5 3.5 0 0 1 0 7M18 14.8c2 .6 3.2 2.4 3.5 5.2"/></svg>Clientes</a>
@@ -690,16 +717,17 @@ main.swiping{position:relative;z-index:2;background:var(--bg);min-height:100vh;b
  <div class="mh"><span class="grab" aria-hidden="true"></span><button type="button" class="hbtn hl" data-xf="ov">Cancelar</button><h2 id="mt">Nuevo trabajo</h2><button type="submit" class="hbtn hr">Guardar</button><button type="button" class="ib" id="xclose" aria-label="Cerrar sin guardar"></button></div>
  <div class="mb">
   <fieldset><legend>Trabajo</legend>
+   <div class="seg kseg" role="group" aria-label="Tipo de trabajo"><button type="button" data-kind="">Vídeo</button><button type="button" data-kind="foto">Fotografía</button></div><input type="hidden" id="f-kind">
    <label for="f-title">Título</label><input id="f-title" required>
-   <label for="f-artist">Artista</label><input id="f-artist" list="dl" required><datalist id="dl"></datalist><small class="mu" style="display:block;margin-top:5px">En colaboraciones separa con ft, x, & o comas (Zasko ft Segrelles). Cada artista tendrá su perfil.</small>
-   <label for="f-yt">Enlace de YouTube</label><input id="f-yt" type="url" placeholder="https://youtu.be/...">
+   <label for="f-artist">Artista</label><input id="f-artist" list="dl" required><datalist id="dl"></datalist><small class="mu" id="f-arth" style="display:block;margin-top:5px">En colaboraciones separa con ft, x, & o comas (Zasko ft Segrelles). Cada artista tendrá su perfil.</small>
+   <label for="f-yt">Enlace (YouTube, Instagram…)</label><input id="f-yt" type="url" placeholder="https://youtu.be/...">
    <label for="f-desc">Descripción</label><textarea id="f-desc" rows="3"></textarea>
    <label for="f-files">Archivos y enlaces (uno por línea)</label><textarea id="f-files" rows="3" placeholder="Brief | https://drive.google.com/...&#10;Stills | https://..."></textarea>
    <label class="sw">Mostrar en el portfolio<input id="f-port" type="checkbox"></label>
   </fieldset>
   <fieldset><legend>Producción</legend>
    <label for="f-todo">Lista de tareas (una por línea)</label><textarea id="f-todo" rows="4" placeholder="[ ] Permisos de localización&#10;[ ] Baterías y tarjetas"></textarea><div class="tplr"><select id="f-tpl" aria-label="Plantilla de tareas"></select><button type="button" class="btn" id="tpl-add">Añadir</button></div>
-   <label for="f-role">Mi trabajo en el vídeo</label><select id="f-role"><option value="">Grabé y edité</option><option value="g">Solo grabé</option><option value="e">Solo edité</option></select>
+   <div id="f-rolew"><label for="f-role">Mi trabajo en el vídeo</label><select id="f-role"><option value="">Grabé y edité</option><option value="g">Solo grabé</option><option value="e">Solo edité</option></select></div>
    <label for="f-stage">Estado del trabajo</label><select id="f-stage"><option value="rodaje">Falta grabación (Pendientes)</option><option value="edicion">En edición (Pendientes)</option><option value="revision">En revisión (Pendientes)</option><option value="entregado">Entregado (Realizados)</option></select>
    <div class="two"><div><label for="f-shoot">Fecha de rodaje</label><input id="f-shoot" type="date"></div><div><label for="f-time">Hora de grabación</label><input id="f-time" type="time"></div></div>
    <label for="f-place">Localización</label><input id="f-place">
@@ -709,9 +737,9 @@ main.swiping{position:relative;z-index:2;background:var(--bg);min-height:100vh;b
   <fieldset><legend>Cobro</legend>
    <label for="f-price">Importe (€)</label><input id="f-price" type="number" min="0" step="any" inputmode="decimal" placeholder="0"><label class="sw">Cobrado<input id="f-paid" type="checkbox"></label>
    <div class="two"><div><label for="f-paidOn">Fecha de cobro</label><input id="f-paidOn" type="date"></div><div><label for="f-pago">Ya me han pagado (€)</label><input id="f-pago" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div><div><label for="f-due">Vence el</label><input id="f-due" type="date"></div></div><p id="f-rest" class="frest" hidden></p>
-   <label for="f-client">Cliente o marca</label><input id="f-client" list="dlc" placeholder="Quién contrata el trabajo"><datalist id="dlc"></datalist>
+   <div id="f-clw"><label for="f-client">Cliente o marca</label><input id="f-client" list="dlc" placeholder="Quién contrata el trabajo"><datalist id="dlc"></datalist></div>
    <label for="f-payer">Quién paga</label><input id="f-payer" placeholder="Si no es el artista (opcional)">
-   <label for="f-shares">Reparto entre artistas (opcional)</label><textarea id="f-shares" rows="2" placeholder="Zasko | 60&#10;Segrelles | 60"></textarea>
+   <div id="f-shw"><label for="f-shares">Reparto entre artistas (opcional)</label><textarea id="f-shares" rows="2" placeholder="Zasko | 60&#10;Segrelles | 60"></textarea></div>
   </fieldset>
   <div class="dz" id="dels"><button type="button" id="d-clip">Borrar videoclip</button><button type="button" id="d-art">Borrar artista</button></div>
  </div>
@@ -796,11 +824,11 @@ const yid=u=>{const m=(u||"").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{1
 const SPL=/\s+(?:ft\.?|feat\.?|featuring|x)\s+|\s*[,&+]\s*/i;
 const names=p=>{const out=[],seen={};String(p.artist||"").split(SPL).forEach(n=>{n=n.trim();const k=slug(n);if(k&&!seen[k]){seen[k]=1;out.push(n)}});return out.length?out:[String(p.artist||"")]};
 const has=(p,k)=>names(p).some(n=>slug(n)===k);
-const credit=p=>names(p).map(n=>`<a class="ul" style="--ac:${acol(n)}" href="#a-${slug(n)}">${esc(n)}</a>`).join(" ft ");
+const credit=p=>p.kind==="foto"?`<a class="ul" href="#c-${slug(p.client||p.artist)}">${esc(p.artist)}</a>`:names(p).map(n=>`<a class="ul" style="--ac:${acol(n)}" href="#a-${slug(n)}">${esc(n)}</a>`).join(" ft ");
 const byNew=(a,b)=>(b.pub||"").localeCompare(a.pub||"")||b.n-a.n;
 const act=()=>D.filter(p=>!p.del);
 const recs=()=>act().filter(p=>p.rec).sort(byNew);
-const artists=()=>{const m={},f={};act().forEach(p=>names(p).forEach(n=>{const k=slug(n);if(!(k in m)){m[k]=n;f[k]=p.n}else f[k]=Math.min(f[k],p.n)}));return Object.keys(m).sort((a,b)=>f[a]-f[b]).map(k=>m[k])};
+const artists=()=>{const m={},f={};act().filter(p=>p.kind!=="foto").forEach(p=>names(p).forEach(n=>{const k=slug(n);if(!(k in m)){m[k]=n;f[k]=p.n}else f[k]=Math.min(f[k],p.n)}));return Object.keys(m).sort((a,b)=>f[a]-f[b]).map(k=>m[k])};
 const find=id=>D.find(p=>p.id===id);
 const sum=(l,f)=>l.filter(f).reduce((s,p)=>s+(+p.price||0),0);
 /* Pagos parciales: got = lo cobrado, owe = lo que falta */
@@ -808,12 +836,12 @@ const got=p=>{const pr=+p.price||0;return p.paid?pr:Math.min(pr,Math.max(0,+p.pa
 let prev="";const hist=[location.hash||"#inicio"],scr={};let wasBack=false;
 window.addEventListener("hashchange",e=>{prev=(e.oldURL.split("#")[1]||"");const old="#"+(prev||"inicio"),nw=location.hash||"#inicio";scr[old]=window.scrollY;
  if(hist.length>1&&hist[hist.length-2]===nw){hist.pop();wasBack=true}else{hist.push(nw);wasBack=false;if(hist.length>60)hist.shift()}});
-const BL={"#inicio":"Inicio","#realizados":"Realizados","#pendientes":"Pendientes","#economia":"Economía","#portfolio":"Portfolio","#clientes":"Clientes","#captacion":"Captación","#ajustes":"Ajustes"};
+const BL={"#inicio":"Inicio","#realizados":"Realizados","#pendientes":"Pendientes","#economia":"Economía","#portfolio":"Portfolio","#fotografia":"Fotografía","#clientes":"Clientes","#captacion":"Captación","#ajustes":"Ajustes"};
 function backTo(def){const h=hist.length>1?hist[hist.length-2]:"";if(BL[h])return[h,BL[h]];if(/^#a-/.test(h))return[h,"Artista"];if(/^#c-/.test(h))return[h,"Cliente"];return def}
 let playing=null,reel=null,pfIds=[];
 let q="",rv={mode:"grid",tab:"clips",artist:"",sort:"new",pv:"board",cm:todayStr().slice(0,7),ey:todayStr().slice(0,4),pf:"",ba:false,asort:"first",pkn:false,eb:"pub",xy:"all",xq:"0"},visIds=[],pk=null,shown=null,sel=null,editId=null,toastT;
 function toast(t,undo){const e=$("#toast");e.textContent=t;if(undo){const b=document.createElement("button");b.type="button";b.className="tundo";b.textContent="Deshacer";b.onclick=()=>{e.style.display="none";undo()};e.appendChild(b)}e.style.display="flex";clearTimeout(toastT);toastT=setTimeout(()=>e.style.display="none",undo?6000:2800)}
-const P={flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',check:'<path d="M5 12l5 5 9-10"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5M16 5a3.5 3.5 0 0 1 0 7M18 14.8c2 .6 3.2 2.4 3.5 5.2"/>',doc:'<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',palette:'<path d="M12 3a9 9 0 1 0 0 18c1.3 0 2-.8 2-1.8 0-1.3-1-1.5-1-2.7 0-1 .8-1.5 1.8-1.5H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',shield:'<path d="M12 3l8 3v6c0 4.5-3.2 7.5-8 9-4.8-1.5-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',screen:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',bin:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',upl:'<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>',dots:'<circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',chev:'<path d="M9 5l7 7-7 7"/>',back:'<path d="M15 5l-7 7 7 7"/>',play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/>'};
+const P={camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',check:'<path d="M5 12l5 5 9-10"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5M16 5a3.5 3.5 0 0 1 0 7M18 14.8c2 .6 3.2 2.4 3.5 5.2"/>',doc:'<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',palette:'<path d="M12 3a9 9 0 1 0 0 18c1.3 0 2-.8 2-1.8 0-1.3-1-1.5-1-2.7 0-1 .8-1.5 1.8-1.5H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',shield:'<path d="M12 3l8 3v6c0 4.5-3.2 7.5-8 9-4.8-1.5-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',screen:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',bin:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',upl:'<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>',dots:'<circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',chev:'<path d="M9 5l7 7-7 7"/>',back:'<path d="M15 5l-7 7 7 7"/>',play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/>'};
 const I=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
 const STG={rodaje:["rec","Falta grabación"],edicion:["info","En edición"],revision:["rev","En revisión"]};
 const ADV={rodaje:"Marcar como grabado",edicion:"Enviar a revisión",revision:"Marcar entregado"};
@@ -833,7 +861,7 @@ function alertsOf(){const o=[];act().filter(p=>!p.rec).forEach(p=>{
 function st(p){if(!p.rec){const k=stg(p);return{k:STG[k][0],t:STG[k][1]}};if(+p.price>0&&!p.paid)return{k:"wait",t:"Falta por cobrar"};if(+p.price>0)return{k:"ok",t:"Cobrado"};return{k:"mu",t:"Sin importe"}}
 const debe=p=>+p.price>0&&owe(p)>0;
 const chip=p=>{const s=st(p);return `<span class="chip ${s.k}">${s.t}</span>`+(!p.rec&&debe(p)?` <span class="chip wait">Falta por cobrar</span>`:"")};
-function thumb(p,tag){const id=yid(p.yt);return `<div class="th"><div class="ph" style="--h:${hue(p.title)}"><b>${esc(p.title)}</b><i>${esc(p.artist)}</i></div>${id?`<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`:""}${tag?`<span class="tag">${tag}</span>`:""}</div>`}
+function thumb(p,tag){const id=yid(p.yt);return `<div class="th"><div class="ph" style="--h:${hue(p.title)}"><b>${esc(p.title)}</b><i>${esc(p.artist)}</i></div>${p.cover?`<img src="${esc(p.cover)}" alt="" loading="lazy">`:id?`<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`:""}${tag?`<span class="tag">${tag}</span>`:""}</div>`}
 const menuBtn=p=>sel?"":`<button class="kb" data-menu="${p.id}" type="button" aria-label="Opciones de ${esc(p.title)}" aria-haspopup="menu">${I("dots")}</button>`;
 const menuHTML=id=>`<div class="menu" role="menu"><button role="menuitem" data-edit="${id}" type="button">${I("edit")}Editar</button><button role="menuitem" data-dup="${id}" type="button">${I("copy")}Duplicar</button><button role="menuitem" class="dng" data-del="${id}" type="button">${I("trash")}Eliminar</button></div>`;
 function closeMenus(){document.querySelectorAll(".menu").forEach(m=>m.remove());document.querySelectorAll(".kb.open").forEach(k=>{k.classList.remove("open");k.setAttribute("aria-expanded","false")})}
@@ -930,6 +958,9 @@ document.addEventListener("pointerdown",e=>{const h=e.target.closest&&e.target.c
  const mv=ev=>{let dy=ev.clientY-y0;const nx=row.nextElementSibling,pv=row.previousElementSibling;if(nx&&dy>nx.offsetHeight/2){list.insertBefore(nx,row);y0+=nx.offsetHeight+6;dy=ev.clientY-y0}else if(pv&&dy<-pv.offsetHeight/2){list.insertBefore(row,pv);y0-=pv.offsetHeight+6;dy=ev.clientY-y0}row.style.transform=`translateY(${dy}px)`};
  const up=()=>{row.classList.remove("drag");row.style.transform="";h.removeEventListener("pointermove",mv);h.removeEventListener("pointerup",up);h.removeEventListener("pointercancel",up);const f=$("#f2");if(f)f.dataset.dirty=1};
  h.addEventListener("pointermove",mv);h.addEventListener("pointerup",up);h.addEventListener("pointercancel",up)});
+document.addEventListener("keydown",e=>{if(!phv)return;if(e.key==="Escape")phClose();else if(e.key==="ArrowRight"){phv.i++;phShow()}else if(e.key==="ArrowLeft"){phv.i--;phShow()}});
+(()=>{let s=null;document.addEventListener("touchstart",e=>{if(!phv||e.touches.length!==1||!e.target.closest("#phov")||e.target.closest(".pvt"))return;s={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
+ document.addEventListener("touchend",e=>{if(!s||!phv)return;const t=e.changedTouches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;s=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){phv.i+=dx<0?1:-1;phShow()}else if(dy>90&&Math.abs(dy)>Math.abs(dx))phClose()},{passive:true})})();
 /* Presentación: deslizar con el dedo para pasar de vídeo, como en Fotos */
 function presMove(x,anim){document.querySelectorAll("#presov .pst").forEach(e=>{e.style.transition=anim?"transform .24s cubic-bezier(.2,.8,.2,1)":"none";e.style.transform=x?`translateX(${x}px)`:""})}
 (()=>{const o=document.getElementById("presov");if(!o)return;let s=null,busy=false;
@@ -960,8 +991,42 @@ function vInicio(){
 
  return h+stt}
 
+function linkTxt(u){const h=(()=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}})();return /youtu/.test(h)?"Ver en YouTube":/instagram/.test(h)?"Ver en Instagram":/pixieset/.test(h)?"Abrir galería en Pixieset":/vimeo/.test(h)?"Ver en Vimeo":h?"Abrir "+h:"Abrir enlace"}
+function vFoto(){const l=act().filter(isF).sort((a,b)=>(b.pub||b.shoot||"").localeCompare(a.pub||a.shoot||"")),tot=l.reduce((t,p)=>t+(+p.price||0),0);
+ return `<div class="hd hdr"><div><h1>Fotografía</h1><p class="sub">${l.length} sesi${l.length===1?"ón":"ones"}${tot?" · "+eur(tot)+" facturado":""}</p></div><div class="acts"><button class="btn pri" type="button" id="ph-new">Añadir trabajo</button></div></div>
+ ${l.length?`<div class="phs">${l.map(p=>{const h=(()=>{try{return new URL(p.yt).hostname.replace(/^www\./,"").split(".").slice(-2,-1)[0]}catch(e){return""}})();return `<a class="phs-c" href="#v-${p.id}"><span class="phs-i">${p.cover?`<img src="${esc(p.cover)}" alt="" loading="lazy">`:`<span class="phs-e">${I("camera",30)}</span>`}${h?`<span class="phs-b">${esc(h.charAt(0).toUpperCase()+h.slice(1))}</span>`:""}</span><span class="phs-x"><b>${esc(p.title)}</b><small>${esc(p.artist)}${p.pub||p.shoot?" · "+fmt(p.pub||p.shoot):""}</small>${chip(p)}</span></a>`}).join("")}</div>`:`<div class="empty list" style="padding:34px 20px;text-align:center">${I("camera",34)}<p style="margin:10px 0 0">Aún no hay trabajos de fotografía.<br>Pulsa <b>Añadir trabajo</b>: pon el cliente, el enlace de Pixieset y sube las fotos.</p></div>`}`}
+/* Fotos: miniaturas en «photos» y la foto grande en «photod» (Firestore, mismo id) */
+const PH={};
+function phRef(c){return metaRef?metaRef.collection(c):null}
+async function phLoad(job,tries){const r=phRef("photos");if(!r){if((tries||0)<20)setTimeout(()=>phLoad(job,(tries||0)+1),700);return}PH[job]=PH[job]||null;
+ try{const q=await r.where("job","==",job).get();PH[job]=q.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(a.n||0)-(b.n||0));phPaint(job)}catch(e){PH[job]=undefined;toast("No se pudieron cargar las fotos")}}
+function phGrid(job){const a=PH[job];if(a===undefined){PH[job]=null;setTimeout(()=>phLoad(job),0)}
+ const up=`<label class="phi phadd">${I("upl",22)}<span>Subir fotos</span><input type="file" accept="image/*" multiple hidden data-phup="${job}"></label>`;
+ if(!a)return `<div class="phh"><b>Fotos</b><span class="mu">Cargando…</span></div><div class="phgrid">${up}</div>`;
+ return `<div class="phh"><b>Fotos · ${a.length}</b>${a.length?`<span class="mu">Toca una para verla</span>`:""}</div><div class="phgrid">${a.map((x,i)=>`<button type="button" class="phi" data-phv="${job}|${i}" aria-label="Ver foto ${i+1}"><img src="${x.t}" alt="" loading="lazy"></button>`).join("")}${up}</div>`}
+function phPaint(job){document.querySelectorAll(`[data-phg="${job}"]`).forEach(e=>e.innerHTML=phGrid(job))}
+function phImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);res(im)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("img"))};im.src=u})}
+function phJpeg(im,max,q,limit){const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);let d=c.toDataURL("image/jpeg",q);while(limit&&d.length>limit&&q>.4){q-=.08;d=c.toDataURL("image/jpeg",q)}return{d,w:c.width,h:c.height}}
+async function phUpload(job,files){const r=phRef("photos"),rd=phRef("photod");if(!r){toast("Sin conexión con tu cuenta. Inténtalo en un momento");return}
+ files=files.filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|heic|webp)$/i.test(f.name));if(!files.length)return;
+ const a=PH[job]||[];let n=a.reduce((m,x)=>Math.max(m,x.n||0),0),ok=0;
+ for(let i=0;i<files.length;i++){toast(`Subiendo foto ${i+1} de ${files.length}…`);
+  try{const im=await phImg(files[i]),big=phJpeg(im,1800,.85,880000),sm=phJpeg(im,480,.72),id="f"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+   await rd.doc(id).set({job,data:big.d});const meta={job,n:++n,t:sm.d,w:big.w,h:big.h,at:Date.now()};await r.doc(id).set(meta);
+   a.push(Object.assign({id},meta));PH[job]=a;ok++;phPaint(job);
+   const p=find(job);if(p&&!p.cover){p.cover=phJpeg(im,360,.7).d;p.coverId=id;save()}}catch(e){toast("No se pudo subir "+files[i].name)}}
+ if(ok)toast(ok===1?"Foto subida":ok+" fotos subidas");render(1)}
+let phv=null;const PHD={};
+function phOpen(job,i){phv={job,i};let o=$("#phov");if(!o){o=document.createElement("div");o.id="phov";o.setAttribute("role","dialog");o.setAttribute("aria-label","Foto");document.body.appendChild(o)}o.classList.add("open");document.documentElement.classList.add("lock");phShow()}
+function phClose(){phv=null;const o=$("#phov");if(o){o.classList.remove("open");o.innerHTML=""}if(!document.querySelector(".ov.open"))document.documentElement.classList.remove("lock")}
+async function phShow(){if(!phv)return;const a=PH[phv.job]||[];if(!a.length){phClose();return}phv.i=(phv.i+a.length)%a.length;const x=a[phv.i],p=find(phv.job),o=$("#phov");
+ o.innerHTML=`<div class="pvt"><span>${phv.i+1} / ${a.length}</span><span style="display:flex;gap:8px"><button class="btn sm" type="button" data-phcov="1">${I("star",16)}${p&&p.coverId===x.id?"Es la portada":"Portada"}</button><button class="btn sm" type="button" data-phdel="1">${I("trash",16)}Borrar</button><button class="btn sm" type="button" data-phx="1" aria-label="Cerrar">${I("x",16)}</button></span></div><div class="pvs"><img src="${PHD[x.id]||x.t}" alt="" class="${PHD[x.id]?"":"blur"}"></div><button class="pz l" type="button" data-phn="-1" aria-label="Anterior"></button><button class="pz r" type="button" data-phn="1" aria-label="Siguiente"></button>`;
+ if(!PHD[x.id]){try{const d=await phRef("photod").doc(x.id).get();if(d.exists){PHD[x.id]=d.data().data;if(phv&&a[phv.i]===x){const im=o.querySelector(".pvs img");if(im){im.src=PHD[x.id];im.classList.remove("blur")}}}}catch(e){}}}
+async function phDel(){const a=PH[phv.job],x=a[phv.i];try{await phRef("photos").doc(x.id).delete();await phRef("photod").doc(x.id).delete()}catch(e){toast("No se pudo borrar");return}a.splice(phv.i,1);const p=find(phv.job);if(p&&p.coverId===x.id){p.coverId="";if(a[0]){try{const im=new Image();im.src=a[0].t;await im.decode();p.cover=phJpeg(im,360,.7).d;p.coverId=a[0].id}catch(e){}}else p.cover="";save()}phPaint(phv.job);toast("Foto borrada");if(!a.length)phClose();else phShow()}
+async function phCover(){const x=PH[phv.job][phv.i],p=find(phv.job);if(!p)return;try{const im=new Image();im.src=PHD[x.id]||x.t;await im.decode();p.cover=phJpeg(im,360,.72).d;p.coverId=x.id;save();toast("Portada cambiada");phShow()}catch(e){toast("No se pudo cambiar la portada")}}
+function phPurge(job){["photos","photod"].forEach(c=>{const r=phRef(c);if(r)r.where("job","==",job).get().then(q=>q.docs.forEach(d=>r.doc(d.id).delete())).catch(()=>{})})}
 function vReal(){
- const all=recs();
+ const all=recs().filter(p=>!isF(p));
  let l=all.filter(p=>!rv.artist||has(p,slug(rv.artist)));
  l=l.slice();
  if(rv.sort==="old")l.sort((a,b)=>-byNew(a,b));else if(rv.sort==="title")l.sort((a,b)=>a.title.localeCompare(b.title,"es"));else if(rv.sort==="price")l.sort((a,b)=>(+b.price||0)-(+a.price||0));
@@ -1063,15 +1128,15 @@ function vEco(){
 
 function vFicha(id){
  const p=find(id);if(!p||p.del)return `<div class="empty">No se encuentra este trabajo. <a href="#realizados" style="text-decoration:underline">Volver a Realizados</a></div>`;
- const yt=p.yt?`<a class="play" href="${esc(p.yt)}" target="_blank" rel="noopener noreferrer" aria-label="Ver en YouTube"><span>${I("play")}Ver en YouTube</span></a>`:"";
+ const yt=p.yt&&!isF(p)?`<a class="play" href="${esc(p.yt)}" target="_blank" rel="noopener noreferrer" aria-label="${linkTxt(p.yt)}"><span>${I(yid(p.yt)?"play":"ext")}${linkTxt(p.yt)}</span></a>`:"";
  const xs=EX.exp.filter(x=>x.job===p.id),xg=xs.reduce((t,x)=>t+(+x.amount||0),0);
- const rows=[["Estado",chip(p)],["Publicado",fmt(p.pub)],["Rodaje",fmt(p.shoot)+(p.time?", "+p.time:"")],["Localización",esc(p.place)],["Entrega de edición",fmt(p.dl)],["Mi trabajo",p.rec?({g:"Solo grabé",e:"Solo edité"}[p.role]||"Grabé y edité"):""],["Colaboradores",esc(p.col)],["Cliente",p.client?`<a class="ul" href="#c-${slug(p.client)}">${esc(p.client)}</a>`:""],["Quién paga",esc(p.payer)],["Reparto",sharesOf(p).map(x=>esc(x.n)+" "+eur(x.v)).join(", ")],["Importe",+p.price?eur(p.price):""],["Cobrado hasta ahora",!p.paid&&got(p)>0?eur(got(p))+" · faltan "+eur(owe(p)):""],["Gastos",xs.length?eur2(xg):""],["Beneficio",xs.length&&+p.price?`<span class="${p.price-xg<0?"neg":""}">${eur2(p.price-xg)}</span>`:""],["Cobrado el",p.paid?fmt(p.paidOn):""],["Vence el",!p.paid&&+p.price>0?fmt(p.due):""]].filter(x=>String(x[1]).replace(/,\s*$/,"").trim());
+ const rows=[["Estado",chip(p)],["Publicado",fmt(p.pub)],["Rodaje",fmt(p.shoot)+(p.time?", "+p.time:"")],["Localización",esc(p.place)],["Entrega de edición",fmt(p.dl)],["Mi trabajo",p.rec&&!isF(p)?({g:"Solo grabé",e:"Solo edité"}[p.role]||"Grabé y edité"):""],["Colaboradores",esc(p.col)],["Cliente",p.client?`<a class="ul" href="#c-${slug(p.client)}">${esc(p.client)}</a>`:""],["Quién paga",esc(p.payer)],["Reparto",sharesOf(p).map(x=>esc(x.n)+" "+eur(x.v)).join(", ")],["Importe",+p.price?eur(p.price):""],["Cobrado hasta ahora",!p.paid&&got(p)>0?eur(got(p))+" · faltan "+eur(owe(p)):""],["Gastos",xs.length?eur2(xg):""],["Beneficio",xs.length&&+p.price?`<span class="${p.price-xg<0?"neg":""}">${eur2(p.price-xg)}</span>`:""],["Cobrado el",p.paid?fmt(p.paidOn):""],["Vence el",!p.paid&&+p.price>0?fmt(p.due):""]].filter(x=>String(x[1]).replace(/,\s*$/,"").trim());
  const files=(()=>{const h=(p.files||"").split("\n").map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.lastIndexOf("|"),u=(i>-1?x.slice(i+1):x).trim(),n=i>-1?x.slice(0,i).trim():"";if(/^https:\/\/\S+$/i.test(u)){let hn=u;try{hn=new URL(u).hostname.replace(/^www\./,"")}catch(e){}return `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${I("ext",16)}${esc(n||hn)}</a>`}return `<div class="mu" style="padding:8px 0;border-top:1px solid var(--ln)">${esc(x)}</div>`}).join("");return h?`<div class="files"><div class="mu" style="font-weight:600;margin-bottom:6px">Archivos y enlaces</div>${h}</div>`:""})();
- return `${(b=>`<a class="back" href="${b[0]}">${I("back")}${b[1]}</a>`)(backTo(p.rec?["#realizados","Realizados"]:["#pendientes","Pendientes"]))}
- <div class="fich"><div>${(()=>{if(playing===p.id&&yid(p.yt))return `<div class="th"><iframe class="pl" src="https://www.youtube-nocookie.com/embed/${yid(p.yt)}?autoplay=1&rel=0" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;const t=thumb(p);return t.replace(/<\/div>$/,yt+"</div>")})()}</div>
+ return `${(b=>`<a class="back" href="${b[0]}">${I("back")}${b[1]}</a>`)(backTo(isF(p)?["#fotografia","Fotografía"]:p.rec?["#realizados","Realizados"]:["#pendientes","Pendientes"]))}
+ <div class="fich"><div>${isF(p)?`<div class="phg" data-phg="${p.id}">${phGrid(p.id)}</div>`:(()=>{if(playing===p.id&&yid(p.yt))return `<div class="th"><iframe class="pl" src="https://www.youtube-nocookie.com/embed/${yid(p.yt)}?autoplay=1&rel=0" title="${esc(p.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;const t=thumb(p);return t.replace(/<\/div>$/,yt+"</div>")})()}</div>
  <div><div class="mu" style="font-weight:600;text-transform:uppercase;font-size:13px">${credit(p)}</div><h1 style="text-transform:uppercase;margin-top:4px">${esc(p.title)}</h1><p class="sub">${esc(p.desc||"Sin descripción.")}</p>
  <dl class="dl">${rows.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl>${files}${todoHTML(p)}${xs.length?`<div class="files"><div class="mu" style="font-weight:600;margin-bottom:6px">Gastos del trabajo · ${eur2(xg)}</div>${xs.map(x=>`<button type="button" class="tdo" data-exed="${x.id}"><span style="flex:1;min-width:0">${esc(x.concept)} <small class="mu">${fmt(x.date)}</small></span><b>${eur2(x.amount)}</b></button>`).join("")}</div>`:""}
- <div class="acts">${p.rec&&!p.del?`<button class="btn" type="button" data-hc="${p.id}">${I("star",16)}${heroList().some(x=>x.id===p.id)?"Quitar de la portada":"Poner en la portada"}</button>`:""}${yid(p.yt)?`<button class="btn pri" data-play="${p.id}">${I("play")}${playing===p.id?"Cerrar reproductor":"Reproducir aquí"}</button>`:""}${p.yt?`<a class="btn" href="${esc(p.yt)}" target="_blank" rel="noopener noreferrer">${I("ext")}Ver en YouTube</a>`:`<span class="mu" style="align-self:center">Sin enlace de YouTube</span>`}${p.rec?"":`<button class="btn" data-adv="${p.id}">${ADV[stg(p)]}</button>`}<button class="btn" data-edit="${p.id}">${I("edit")}Editar</button><button class="btn${p.star?" pri":""}" data-star="${p.id}">${I("star")}${p.star?"Destacado":"Destacar"}</button></div><div class="acts" style="margin-top:10px"><button class="btn" data-doc="Presupuesto:${p.id}">Presupuesto</button><button class="btn" data-doc="Factura:${p.id}">Factura</button><button class="btn" data-exadd="${p.id}">Añadir gasto</button><button class="btn" data-dup="${p.id}">Duplicar</button></div></div></div>`}
+ <div class="acts">${p.rec&&!p.del?`<button class="btn" type="button" data-hc="${p.id}">${I("star",16)}${heroList().some(x=>x.id===p.id)?"Quitar de la portada":"Poner en la portada"}</button>`:""}${yid(p.yt)?`<button class="btn pri" data-play="${p.id}">${I("play")}${playing===p.id?"Cerrar reproductor":"Reproducir aquí"}</button>`:""}${p.yt?`<a class="btn" href="${esc(p.yt)}" target="_blank" rel="noopener noreferrer">${I("ext")}${linkTxt(p.yt)}</a>`:`<span class="mu" style="align-self:center">Sin enlace</span>`}${p.rec?"":`<button class="btn" data-adv="${p.id}">${ADV[stg(p)]}</button>`}<button class="btn" data-edit="${p.id}">${I("edit")}Editar</button><button class="btn${p.star?" pri":""}" data-star="${p.id}">${I("star")}${p.star?"Destacado":"Destacar"}</button></div><div class="acts" style="margin-top:10px"><button class="btn" data-doc="Presupuesto:${p.id}">Presupuesto</button><button class="btn" data-doc="Factura:${p.id}">Factura</button><button class="btn" data-exadd="${p.id}">Añadir gasto</button><button class="btn" data-dup="${p.id}">Duplicar</button></div></div></div>`}
 
 function vArtist(s){
  const n=artists().find(a=>slug(a)===s);if(!n)return `<div class="empty">No se encuentra este artista. <a href="#realizados" style="text-decoration:underline">Volver</a></div>`;
@@ -1182,6 +1247,7 @@ function vAjustes(){
  return `<div class="hd"><h1>Ajustes</h1><p class="sub">Accesos, apariencia, facturación y copia de seguridad.</p></div>
  ${lnk("flag","Captación","Contactos de marcas y artistas con su estado y seguimiento.","#captacion")}
  ${lnk("users","Clientes","Marcas y personas que contratan tus trabajos, con sus datos de facturación.","#clientes")}
+ ${lnk("camera","Fotografía","Sesiones y trabajos de fotografía, con su galería de Pixieset y tus fotos.","#fotografia")}
  ${lnk("screen","Portfolio","Tu escaparate para marcas: vídeos entregados sin precios, con selecciones guardadas para enseñar.","#portfolio")}
  ${lnk("bin","Papelera",nt?nt+" trabajo"+(nt>1?"s":"")+" en la papelera. Se pueden restaurar.":"Está vacía. Aquí se pueden restaurar los trabajos borrados.","#papelera")}
  ${sec("palette","Apariencia","Elige el aspecto de la app. Automático sigue el del dispositivo.",`<div class="seg">${[["auto","Automático"],["light","Claro"],["dark","Oscuro"]].map(x=>`<button data-theme="${x[0]}" class="${th===x[0]?"on":""}">${x[1]}</button>`).join("")}</div>`)}
@@ -1189,7 +1255,7 @@ function vAjustes(){
  ${sec("screen","Presentación","Lo que sale en la portada y en la diapositiva final del modo presentación. El teléfono y el correo salen de tus datos de facturación si los dejas vacíos.",`<label for="pr-name">Nombre</label><input id="pr-name" value="${esc((EX.pres||{}).name||"")}" placeholder="${esc(EX.issuer.name||"Huertas Films")}"><label for="pr-tag">Frase</label><input id="pr-tag" value="${esc((EX.pres||{}).tag||"")}" placeholder="Videoclips y piezas audiovisuales"><div class="two"><div><label for="pr-tel">Teléfono</label><input id="pr-tel" type="tel" value="${esc((EX.pres||{}).phone||"")}" placeholder="${esc(EX.issuer.phone||"")}"></div><div><label for="pr-mail">Correo</label><input id="pr-mail" type="email" value="${esc((EX.pres||{}).email||"")}" placeholder="${esc(EX.issuer.email||"")}"></div></div><div class="two"><div><label for="pr-web">Web</label><input id="pr-web" value="${esc((EX.pres||{}).web||"")}" placeholder="huertasfilms.com" autocapitalize="off"></div><div><label for="pr-ig">Instagram</label><input id="pr-ig" value="${esc((EX.pres||{}).ig||"")}" placeholder="@huertasfilms" autocapitalize="off"></div></div><div class="acts" style="margin-top:14px"><button class="btn pri" type="button" id="pr-save">Guardar</button></div>`)}
  ${sec("play","Carrusel de la portada","Los trabajos que van cambiando solos en la portada del Inicio. También puedes quitar o poner uno desde su ficha.",carBody())}
  ${sec("play","Visualizaciones de YouTube","Las visualizaciones del modo presentación ya funcionan con la clave de la app. Solo pega aquí otra clave de la API de YouTube si quieres cambiarla.",`<div class="acts"><input id="ytk" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="AIza…" value="${esc(EX.ytKey||"")}" style="flex:1;min-width:0" aria-label="Clave de la API de YouTube"><button class="btn" type="button" id="ytk-save">Guardar</button></div>`)}
- ${sec("shield","Copia de seguridad","Tus trabajos se guardan en tu cuenta y se sincronizan entre dispositivos. Además puedes guardar una copia aparte.",`<div class="acts"><button class="btn" id="exp">${I("copy")}Descargar copia</button><button class="btn" id="bk-now">${I("shield")}Crear copia ahora</button><button class="btn" id="imp">${I("upl")}Importar copia</button><input type="file" id="impf" accept=".json,.txt" hidden></div>${bkRows()}<p class="meta">Descargar copia guarda todo en un archivo: trabajos, gastos, clientes, contactos de captación, selecciones del portfolio, marca y datos de facturación. Importar copia lo restaura todo desde ese archivo (también acepta copias antiguas, que solo tienen trabajos). Además, la app guarda sola una copia en este dispositivo cada semana y conserva las 4 últimas.</p>`)}
+ ${sec("shield","Copia de seguridad","Tus trabajos se guardan en tu cuenta y se sincronizan entre dispositivos. Además puedes guardar una copia aparte.",`<div class="acts"><button class="btn" id="exp">${I("copy")}Descargar copia</button><button class="btn" id="bk-now">${I("shield")}Crear copia ahora</button><button class="btn" id="imp">${I("upl")}Importar copia</button><input type="file" id="impf" accept=".json,.txt" hidden></div>${bkRows()}<p class="meta">Descargar copia guarda todo en un archivo: trabajos, gastos, clientes, contactos de captación, selecciones del portfolio, marca y datos de facturación. Las fotos de Fotografía no van en el archivo, porque pesan mucho: se quedan guardadas en tu cuenta. Importar copia lo restaura todo desde ese archivo (también acepta copias antiguas, que solo tienen trabajos). Además, la app guarda sola una copia en este dispositivo cada semana y conserva las 4 últimas.</p>`)}
  ${sec("doc","Datos de facturación","Tus datos para presupuestos y facturas. Los importes de los trabajos se tratan como base imponible.",`<label for="iss-name">Nombre o razón social</label><input id="iss-name" value="${esc(EX.issuer.name||"")}"><div class="two"><div><label for="iss-nif">NIF</label><input id="iss-nif" value="${esc(EX.issuer.nif||"")}"></div><div><label for="iss-tel">Teléfono</label><input id="iss-tel" value="${esc(EX.issuer.phone||"")}"></div></div><label for="iss-addr">Dirección</label><textarea id="iss-addr" rows="2">${esc(EX.issuer.address||"")}</textarea><div class="two"><div><label for="iss-mail">Correo</label><input id="iss-mail" type="email" value="${esc(EX.issuer.email||"")}"></div><div><label for="iss-iban">IBAN para cobros</label><input id="iss-iban" value="${esc(EX.issuer.iban||"")}"></div></div><div class="two"><div><label for="iss-iva">IVA (%)</label><input id="iss-iva" type="number" min="0" value="${esc(EX.issuer.iva===undefined||EX.issuer.iva===""?"21":EX.issuer.iva)}"></div><div><label for="iss-irpf">Retención IRPF (%)</label><input id="iss-irpf" type="number" min="0" value="${esc(EX.issuer.irpf||"0")}"></div></div><div class="acts" style="margin-top:14px"><button class="btn pri" id="iss-save">Guardar datos</button></div>`)}`}
 
 function vSearch(){const l=act().filter(match).sort(byNew);return `<div class="hd"><h1>Resultados</h1><p class="sub">${l.length} coincidencias para «${esc(q.trim())}».</p></div>${grid(l)}`}
@@ -1207,6 +1273,7 @@ function viewHTML(v,live){
  if(b==="captacion")return vCaptacion();
  if(b==="economia")return vEco();
  if(b==="portfolio")return vPort();
+ if(b==="fotografia")return vFoto();
  if(b==="papelera")return vTrash();
  if(b==="ajustes")return vAjustes();
  return vInicio()}
@@ -1271,7 +1338,7 @@ function ecoProfit(){
 function render(keep){
  const v=location.hash.slice(1)||"inicio";
  const b=v.startsWith("v-")?"f":v.startsWith("a-")?"a":v.startsWith("c-")?"c":v;
- let nav=b;if(b==="f"){const p=find(v.slice(2));nav=p&&!p.rec?"pendientes":"realizados"}else if(b==="a")nav="realizados";else if(b==="c")nav="clientes";
+ let nav=b;if(b==="f"){const p=find(v.slice(2));nav=isF(p)?"fotografia":p&&!p.rec?"pendientes":"realizados"}else if(b==="a")nav="realizados";else if(b==="c")nav="clientes";
  document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===nav));
  $("#n-rec").textContent=recs().length;{const np=act().filter(p=>!p.rec).length,na=alertsOf().length,e=$("#n-pen");e.textContent=np;e.className="n"+(na?" al":"");e.title=na?na+" aviso"+(na>1?"s":""):""}
  const h=viewHTML(v,true);swOpen=null;
@@ -1285,12 +1352,20 @@ $("#q").addEventListener("input",e=>{q=e.target.value;render(1)});
 document.addEventListener("change",e=>{
  const f=e.target.dataset&&e.target.dataset.f;
  if(f){rv[f]=e.target.value;render(1)}
+ if(e.target.dataset&&e.target.dataset.phup){phUpload(e.target.dataset.phup,[...e.target.files]);e.target.value="";return}
  if(e.target.id==="impf"){const fl=e.target.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result),ex=null,ss=null;if(d&&!Array.isArray(d)&&Array.isArray(d.jobs)){ex=d.extra&&typeof d.extra==="object"&&!Array.isArray(d.extra)?d.extra:null;ss=Array.isArray(d.sets)?d.sets.filter(x=>x&&typeof x.name==="string"&&Array.isArray(x.ids)):null;d=d.jobs}if(!Array.isArray(d))throw 0;if(ex){EX=JSON.parse(JSON.stringify(ex));exFix()}if(ss)SETS=ss;if(ex||ss){psave();applyBrand()}D=d.filter(p=>p&&typeof p==="object"&&p.title).map((p,i)=>Object.assign({n:i,del:0},p,{id:/^[\w.~:@+-]{1,100}$/.test(p.id||"")?p.id:"i"+Date.now().toString(36)+i}));save();render(1);toast("Copia importada")}catch(x){toast("El archivo no es una copia válida")}};r.readAsText(fl)}});
 document.addEventListener("click",e=>{
  const t=e.target;let b;
  if(b=t.closest("[data-menu]")){e.preventDefault();const host=b.closest("[data-id]");const had=host.querySelector(".menu");closeMenus();if(!had){host.insertAdjacentHTML("beforeend",menuHTML(b.dataset.menu));b.classList.add("open");b.setAttribute("aria-expanded","true");const f=host.querySelector(".menu button");if(f)f.focus()}return}
  if(!t.closest(".menu"))closeMenus();
- if(b=t.closest(".js-add")){openForm(null);return}
+ if(b=t.closest(".js-add")){openForm(null,null,location.hash==="#fotografia"?{kind:"foto"}:undefined);return}
+ if(b=t.closest("#f .kseg [data-kind]")){$("#f-kind").value=b.dataset.kind;kindVis();$("#f").dataset.dirty=1;return}
+ if(t.closest("#ph-new")){openForm(null,null,{kind:"foto"});return}
+ if(b=t.closest("[data-phv]")){const[j,i]=b.dataset.phv.split("|");phOpen(j,+i);return}
+ if(t.closest("[data-phx]")){phClose();return}
+ if(b=t.closest("[data-phn]")){if(phv){phv.i+=+b.dataset.phn;phShow()}return}
+ if(b=t.closest("[data-phcov]")){phCover();return}
+ if(b=t.closest("[data-phdel]")){if(!b.dataset.s){b.dataset.s=1;b.lastChild.textContent="¿Seguro?";return}phDel();return}
  if(b=t.closest("[data-swpaid]")){const id=b.dataset.swpaid,pp=find(id);if(!pp)return;const old={paid:pp.paid,paidOn:pp.paidOn};pp.paid=true;pp.paidOn=todayStr();save();render(1);toast("«"+pp.title+"» cobrado",()=>{const x=find(id);if(x){x.paid=old.paid;x.paidOn=old.paidOn;save();render(1)}});return}
  if(b=t.closest("[data-exadd]")){openExp(null,b.dataset.exadd);return}
  if(b=t.closest("[data-exed]")){openExp(b.dataset.exed);return}
@@ -1405,7 +1480,7 @@ document.addEventListener("click",e=>{
  if(b=t.closest("[data-del]")){closeMenus();const id=b.dataset.del,p=find(id);if(!p)return;p.del=Date.now();save();render(1);toast("«"+p.title+"» movido a la papelera",()=>{const q=find(id);if(q){q.del=0;save();render(1)}});return}
  if(b=t.closest("[data-addfor]")){openForm(null,b.dataset.addfor);return}
  if(b=t.closest("[data-restore]")){find(b.dataset.restore).del=0;save();render(1);return}
- if(b=t.closest("[data-kill]")){if(b.dataset.s){D=D.filter(p=>p.id!==b.dataset.kill);save();render(1)}else{b.dataset.s=1;b.textContent="¿Seguro?"}return}
+ if(b=t.closest("[data-kill]")){if(b.dataset.s){phPurge(b.dataset.kill);D=D.filter(p=>p.id!==b.dataset.kill);save();render(1)}else{b.dataset.s=1;b.textContent="¿Seguro?"}return}
  if(t.closest("#exp")){saveFile("huertas-films-"+todayStr()+".json",JSON.stringify({app:"huertas-films",v:2,at:new Date().toISOString(),jobs:D,sets:SETS,extra:EX},null,1),"application/json").then(r=>savedMsg(r,"Copia guardada"));return}
  if(t.closest("#bk-now")){toast(bkMake(false)?"Copia creada en este dispositivo":"No hay espacio para guardar la copia");render(1);return}
  if(b=t.closest("[data-bkr]")){if(b.dataset.s){const a=bkList(),x=a[+b.dataset.bkr];if(!x)return;bkMake(false);D=JSON.parse(JSON.stringify(x.d));save();render(1);toast("Copia restaurada ("+x.n+" trabajos)")}else{b.dataset.s=1;b.textContent="¿Seguro? Pulsa otra vez"}return}
@@ -1435,12 +1510,20 @@ async function share(){
  try{await navigator.clipboard.writeText(txt);toast("Lista copiada al portapapeles")}catch(e){try{if(navigator.share)await navigator.share({title:"Huertas Films",text:txt});else toast("No se pudo copiar la lista")}catch(e2){toast("No se pudo copiar la lista")}}
  sel=null;render(1)}
 
-const F=["title","artist","yt","pub","price","shoot","time","place","dl","col","desc","role","files","paidOn","pago","due","client","payer","shares","todo"];
+const F=["title","artist","yt","pub","price","shoot","time","place","dl","col","desc","role","files","paidOn","pago","due","client","kind","payer","shares","todo"];
 const shT={};
 function shOpen(id){const o=$("#"+id),m=o.querySelector(".modal");clearTimeout(shT[id]);o.classList.remove("closing");m.classList.remove("drag","bump");m.style.transform="";m.style.transition="";o.classList.add("open");const f=o.querySelector("form");if(f)delete f.dataset.dirty;const mb=o.querySelector(".mb");if(mb)mb.scrollTop=0;document.documentElement.classList.add("lock")}
 function shClose(id){const o=$("#"+id);if(!o.classList.contains("open")||o.classList.contains("closing"))return;const ae=document.activeElement;if(ae&&o.contains(ae))ae.blur();o.classList.add("closing");shT[id]=setTimeout(()=>{o.classList.remove("open","closing");const m=o.querySelector(".modal");m.classList.remove("drag");m.style.transform="";m.style.transition="";if(!document.querySelector(".ov.open"))document.documentElement.classList.remove("lock")},matchMedia("(prefers-reduced-motion:reduce)").matches?0:250)}
 function softClose(id){const f=$("#"+id+" form");if(f&&f.dataset.dirty){const m=$("#"+id+" .modal");m.classList.remove("bump");void m.offsetWidth;m.classList.add("bump");toast("Tienes cambios sin guardar. Pulsa Cancelar para descartarlos");return}id==="ov"?closeForm():closeModal2()}
 function closeForm(){shClose("ov")}
+const isF=p=>!!p&&p.kind==="foto";
+function kindVis(){const f=$("#f-kind").value==="foto";document.querySelectorAll("#f .kseg button").forEach(b=>b.classList.toggle("on",(b.dataset.kind||"")===(f?"foto":"")));
+ const L=(id,v,ft)=>{const e=document.querySelector(`#f label[for="${id}"]`);if(e)e.textContent=f?ft:v};
+ L("f-artist","Artista","Cliente");L("f-yt","Enlace (YouTube, Instagram…)","Enlace de la galería (Pixieset, Instagram…)");L("f-shoot","Fecha de rodaje","Fecha de la sesión");L("f-time","Hora de grabación","Hora");L("f-pub","Publicado el","Entregado el");L("f-dl","Límite de edición","Límite de entrega");
+ $("#f-yt").placeholder=f?"https://….pixieset.com/…":"https://youtu.be/...";$("#f-payer").placeholder=f?"Si no es el cliente (opcional)":"Si no es el artista (opcional)";
+ $("#f-arth").hidden=f;$("#f-clw").hidden=f;$("#f-shw").hidden=f;$("#f-rolew").hidden=f;$("#f-port").closest("label").hidden=f;
+ const o=$('#f-stage option[value="rodaje"]');if(o)o.textContent=f?"Falta la sesión (Pendientes)":"Falta grabación (Pendientes)";
+ $("#mt").textContent=f?(editId?"Editar fotografía":"Nueva fotografía"):(editId?"Editar trabajo":"Nuevo trabajo");$("#d-clip").textContent=f?"Borrar trabajo":"Borrar videoclip";$("#d-art").hidden=f}
 function payVis(){const pd=$("#f-paid").checked;$("#f-paidOn").parentNode.hidden=!pd;$("#f-due").parentNode.hidden=pd;$("#f-pago").parentNode.hidden=pd;const pr=num($("#f-price").value),pg=num($("#f-pago").value),r=$("#f-rest");r.hidden=pd||!(pg>0&&pr>0);if(!r.hidden)r.textContent=pg>=pr?"Ya está pagado entero: se marcará como cobrado.":"Quedan "+eur(pr-pg)+" por cobrar de "+eur(pr)+"."}
 const num=v=>+String(v||"").replace(",",".")||0;
 ["f-paid","f-price","f-pago"].forEach(i=>["input","change"].forEach(ev=>$("#"+i).addEventListener(ev,payVis)));
@@ -1462,12 +1545,12 @@ function openForm(id,art,pre){
  $("#f-tpl").innerHTML=TPLS.map((t,i)=>`<option value="${i}">${esc(t[0])}</option>`).join("");$("#dl").innerHTML=artists().map(a=>`<option value="${esc(a)}">`).join("");$("#dlc").innerHTML=clientsList().map(c=>`<option value="${esc(c.n)}">`).join("");
  if(pre)Object.keys(pre).forEach(k=>{const e=$("#f-"+k);if(e)e.value=pre[k]});
  $("#dels").style.display=id?"flex":"none";$("#d-clip").textContent="Borrar videoclip";$("#d-art").textContent="Borrar artista";delete $("#d-clip").dataset.s;delete $("#d-art").dataset.s;
- $("#f .mf .pri").textContent=id?"Guardar cambios":"Añadir trabajo";$("#f .hbtn.hr").textContent=id?"Guardar":"Añadir";shOpen("ov");payVis();if(matchMedia("(hover:hover)").matches)$("#f-title").focus()}
+ kindVis();$("#f .mf .pri").textContent=id?"Guardar cambios":"Añadir trabajo";$("#f .hbtn.hr").textContent=id?"Guardar":"Añadir";shOpen("ov");payVis();if(matchMedia("(hover:hover)").matches)$("#f-title").focus()}
 $("#d-clip").onclick=e=>{const a=e.currentTarget;if(a.dataset.s){find(editId).del=Date.now();save();closeForm();if(location.hash.startsWith("#v-"))location.hash="#realizados";else render(1);toast("Movido a la papelera")}else{a.dataset.s=1;a.textContent="¿Seguro? Pulsa otra vez"}};
 $("#d-art").onclick=e=>{const a=e.currentTarget;if(a.dataset.s){const n=find(editId).artist;D.forEach(p=>{if(p.artist===n)p.del=Date.now()});save();closeForm();if(location.hash==="#realizados")render(1);else location.hash="#realizados";toast("Artista movido a la papelera")}else{a.dataset.s=1;a.textContent="¿Seguro? Pulsa otra vez"}};
 $("#f").addEventListener("submit",e=>{
  e.preventDefault();const o={};F.forEach(k=>o[k]=$("#f-"+k).value.trim());
- o.price=num(o.price);o.paid=$("#f-paid").checked;o.pago=o.paid?0:Math.max(0,num(o.pago));if(!o.paid&&o.price>0&&o.pago>=o.price){o.paid=true;o.pago=0}const sv=$("#f-stage").value;o.rec=sv==="entregado";o.stage=o.rec?((editId&&find(editId).stage)||"rodaje"):sv;o.port=$("#f-port").checked;
+ o.price=num(o.price);o.paid=$("#f-paid").checked;o.pago=o.paid?0:Math.max(0,num(o.pago));if(!o.paid&&o.price>0&&o.pago>=o.price){o.paid=true;o.pago=0}const sv=$("#f-stage").value;o.rec=sv==="entregado";o.stage=o.rec?((editId&&find(editId).stage)||"rodaje"):sv;o.port=$("#f-port").checked;if(o.kind==="foto"){o.port=false;o.client=o.artist;o.role="";o.shares=""}
  let id=editId;const was=id?!!find(id).paid:false;if(o.paid&&!o.paidOn&&!was)o.paidOn=todayStr();if(!o.paid)o.paidOn="";
  if(id){Object.assign(find(id),o)}else{id="p"+Date.now().toString(36);D.push(Object.assign({id,n:Math.max(-1,...D.map(p=>p.n))+1,star:false,del:0},o))}
  save();closeForm();render(1);toast("Cambios guardados")});
