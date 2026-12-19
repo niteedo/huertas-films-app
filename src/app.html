@@ -677,6 +677,13 @@ main.swiping{position:relative;z-index:2;background:var(--bg);min-height:100vh;b
 #phov .pvs img{max-width:100%;max-height:100%;object-fit:contain;transition:filter .2s}
 #phov .pvs img.blur{filter:blur(8px)}
 #phov .pz{position:absolute;top:60px;bottom:0;width:30%;z-index:3;background:none;border:0;cursor:pointer}#phov .pz.l{left:0}#phov .pz.r{right:0}
+.tabsx{max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabsx::-webkit-scrollbar{display:none}.tabsx .seg button{white-space:nowrap}
+@media(max-width:860px){.tabsx{flex:1 0 100%;margin:0 -16px;padding:0 16px}}
+.phf::after{display:none}
+.thadd{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:34px;font-weight:300;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.ph.phf{align-items:center;justify-content:center}
+.phs-e .thadd{background:var(--sf);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.thadd:active{transform:scale(.94)}
 </style>
 <div class="app">
 <aside class="side">
@@ -861,7 +868,7 @@ function alertsOf(){const o=[];act().filter(p=>!p.rec).forEach(p=>{
 function st(p){if(!p.rec){const k=stg(p);return{k:STG[k][0],t:STG[k][1]}};if(+p.price>0&&!p.paid)return{k:"wait",t:"Falta por cobrar"};if(+p.price>0)return{k:"ok",t:"Cobrado"};return{k:"mu",t:"Sin importe"}}
 const debe=p=>+p.price>0&&owe(p)>0;
 const chip=p=>{const s=st(p);return `<span class="chip ${s.k}">${s.t}</span>`+(!p.rec&&debe(p)?` <span class="chip wait">Falta por cobrar</span>`:"")};
-function thumb(p,tag){const id=yid(p.yt);return `<div class="th"><div class="ph" style="--h:${hue(p.title)}"><b>${esc(p.title)}</b><i>${esc(p.artist)}</i></div>${p.cover?`<img src="${esc(p.cover)}" alt="" loading="lazy">`:id?`<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`:""}${tag?`<span class="tag">${tag}</span>`:""}</div>`}
+function thumb(p,tag){const id=yid(p.yt);if(p.kind==="foto"&&!p.cover)return `<div class="th"><div class="ph phf"><span class="thadd" role="button" tabindex="0" data-phpick="${p.id}" aria-label="Añadir fotos a ${esc(p.title)}">+</span></div>${tag?`<span class="tag">${tag}</span>`:""}</div>`;return `<div class="th"><div class="ph" style="--h:${hue(p.title)}"><b>${esc(p.title)}</b><i>${esc(p.artist)}</i></div>${p.cover?`<img src="${esc(p.cover)}" alt="" loading="lazy">`:id?`<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`:""}${tag?`<span class="tag">${tag}</span>`:""}</div>`}
 const menuBtn=p=>sel?"":`<button class="kb" data-menu="${p.id}" type="button" aria-label="Opciones de ${esc(p.title)}" aria-haspopup="menu">${I("dots")}</button>`;
 const menuHTML=id=>`<div class="menu" role="menu"><button role="menuitem" data-edit="${id}" type="button">${I("edit")}Editar</button><button role="menuitem" data-dup="${id}" type="button">${I("copy")}Duplicar</button><button role="menuitem" class="dng" data-del="${id}" type="button">${I("trash")}Eliminar</button></div>`;
 function closeMenus(){document.querySelectorAll(".menu").forEach(m=>m.remove());document.querySelectorAll(".kb.open").forEach(k=>{k.classList.remove("open");k.setAttribute("aria-expanded","false")})}
@@ -992,9 +999,10 @@ function vInicio(){
  return h+stt}
 
 function linkTxt(u){const h=(()=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}})();return /youtu/.test(h)?"Ver en YouTube":/instagram/.test(h)?"Ver en Instagram":/pixieset/.test(h)?"Abrir galería en Pixieset":/vimeo/.test(h)?"Ver en Vimeo":h?"Abrir "+h:"Abrir enlace"}
+function phCards(l){return `<div class="phs">${l.map(p=>{const h=(()=>{try{return new URL(p.yt).hostname.replace(/^www\./,"").split(".").slice(-2,-1)[0]}catch(e){return""}})();return `<a class="phs-c" href="#v-${p.id}"><span class="phs-i">${p.cover?`<img src="${esc(p.cover)}" alt="" loading="lazy">`:`<span class="phs-e"><span class="thadd" role="button" tabindex="0" data-phpick="${p.id}" aria-label="Añadir fotos a ${esc(p.title)}">+</span></span>`}${h?`<span class="phs-b">${esc(h.charAt(0).toUpperCase()+h.slice(1))}</span>`:""}</span><span class="phs-x"><b>${esc(p.title)}</b><small>${esc(p.artist)}${p.pub||p.shoot?" · "+fmt(p.pub||p.shoot):""}</small>${chip(p)}</span></a>`}).join("")}</div>`}
 function vFoto(){const l=act().filter(isF).sort((a,b)=>(b.pub||b.shoot||"").localeCompare(a.pub||a.shoot||"")),tot=l.reduce((t,p)=>t+(+p.price||0),0);
  return `<div class="hd hdr"><div><h1>Fotografía</h1><p class="sub">${l.length} sesi${l.length===1?"ón":"ones"}${tot?" · "+eur(tot)+" facturado":""}</p></div><div class="acts"><button class="btn pri" type="button" id="ph-new">Añadir trabajo</button></div></div>
- ${l.length?`<div class="phs">${l.map(p=>{const h=(()=>{try{return new URL(p.yt).hostname.replace(/^www\./,"").split(".").slice(-2,-1)[0]}catch(e){return""}})();return `<a class="phs-c" href="#v-${p.id}"><span class="phs-i">${p.cover?`<img src="${esc(p.cover)}" alt="" loading="lazy">`:`<span class="phs-e">${I("camera",30)}</span>`}${h?`<span class="phs-b">${esc(h.charAt(0).toUpperCase()+h.slice(1))}</span>`:""}</span><span class="phs-x"><b>${esc(p.title)}</b><small>${esc(p.artist)}${p.pub||p.shoot?" · "+fmt(p.pub||p.shoot):""}</small>${chip(p)}</span></a>`}).join("")}</div>`:`<div class="empty list" style="padding:34px 20px;text-align:center">${I("camera",34)}<p style="margin:10px 0 0">Aún no hay trabajos de fotografía.<br>Pulsa <b>Añadir trabajo</b>: pon el cliente, el enlace de Pixieset y sube las fotos.</p></div>`}`}
+ ${l.length?phCards(l):`<div class="empty list" style="padding:34px 20px;text-align:center">${I("camera",34)}<p style="margin:10px 0 0">Aún no hay trabajos de fotografía.<br>Pulsa <b>Añadir trabajo</b>: pon el cliente, el enlace de Pixieset y sube las fotos.</p></div>`}`}
 /* Fotos: miniaturas en «photos» y la foto grande en «photod» (Firestore, mismo id) */
 const PH={};
 function phRef(c){return metaRef?metaRef.collection(c):null}
@@ -1024,14 +1032,16 @@ async function phShow(){if(!phv)return;const a=PH[phv.job]||[];if(!a.length){phC
  if(!PHD[x.id]){try{const d=await phRef("photod").doc(x.id).get();if(d.exists){PHD[x.id]=d.data().data;if(phv&&a[phv.i]===x){const im=o.querySelector(".pvs img");if(im){im.src=PHD[x.id];im.classList.remove("blur")}}}}catch(e){}}}
 async function phDel(){const a=PH[phv.job],x=a[phv.i];try{await phRef("photos").doc(x.id).delete();await phRef("photod").doc(x.id).delete()}catch(e){toast("No se pudo borrar");return}a.splice(phv.i,1);const p=find(phv.job);if(p&&p.coverId===x.id){p.coverId="";if(a[0]){try{const im=new Image();im.src=a[0].t;await im.decode();p.cover=phJpeg(im,360,.7).d;p.coverId=a[0].id}catch(e){}}else p.cover="";save()}phPaint(phv.job);toast("Foto borrada");if(!a.length)phClose();else phShow()}
 async function phCover(){const x=PH[phv.job][phv.i],p=find(phv.job);if(!p)return;try{const im=new Image();im.src=PHD[x.id]||x.t;await im.decode();p.cover=phJpeg(im,360,.72).d;p.coverId=x.id;save();toast("Portada cambiada");phShow()}catch(e){toast("No se pudo cambiar la portada")}}
+function phPick(job){let i=$("#phpick");if(!i){i=document.createElement("input");i.type="file";i.accept="image/*";i.multiple=true;i.id="phpick";i.hidden=true;document.body.appendChild(i);i.addEventListener("change",()=>{const j=i.dataset.job;if(j&&i.files.length)phUpload(j,[...i.files]);i.value=""})}i.dataset.job=job;i.click()}
 function phPurge(job){["photos","photod"].forEach(c=>{const r=phRef(c);if(r)r.where("job","==",job).get().then(q=>q.docs.forEach(d=>r.doc(d.id).delete())).catch(()=>{})})}
 function vReal(){
  const all=recs().filter(p=>!isF(p));
  let l=all.filter(p=>!rv.artist||has(p,slug(rv.artist)));
  l=l.slice();
  if(rv.sort==="old")l.sort((a,b)=>-byNew(a,b));else if(rv.sort==="title")l.sort((a,b)=>a.title.localeCompare(b.title,"es"));else if(rv.sort==="price")l.sort((a,b)=>(+b.price||0)-(+a.price||0));
- const ctl=`<div class="bar"><div class="seg"><button data-tab="clips" class="${rv.tab==="clips"?"on":""}">Videoclips</button><button data-tab="art" class="${rv.tab==="art"?"on":""}">Artistas</button><button data-tab="time" class="${rv.tab==="time"?"on":""}">Línea de tiempo</button></div>`+
- (rv.tab==="clips"?`<select class="sel-in" data-f="artist" aria-label="Filtrar por artista"><option value="">Todos los artistas</option>${artists().filter(a=>all.some(p=>has(p,slug(a)))).map(a=>`<option${rv.artist===a?" selected":""}>${esc(a)}</option>`).join("")}</select><select class="sel-in" data-f="sort" aria-label="Ordenar"><option value="new"${rv.sort==="new"?" selected":""}>Más recientes primero</option><option value="old"${rv.sort==="old"?" selected":""}>Más antiguos primero</option><option value="title"${rv.sort==="title"?" selected":""}>Por título</option><option value="price"${rv.sort==="price"?" selected":""}>Por importe</option></select>
+ const fl=recs().filter(isF),cls=clientsList();
+ const ctl=`<div class="bar"><div class="tabsx"><div class="seg">${[["clips","Videoclips"],["foto","Fotografía"],["art","Artistas"],["cli","Clientes"],["time","Línea de tiempo"]].map(x=>`<button data-tab="${x[0]}" class="${rv.tab===x[0]?"on":""}">${x[1]}</button>`).join("")}</div></div>`+(rv.tab==="foto"?`<button class="btn" type="button" id="ph-new">Añadir fotografía</button>`:rv.tab==="cli"?`<button class="btn" type="button" id="cl-new">Añadir cliente</button>`:"")+
+ (rv.tab==="foto"||rv.tab==="cli"?"":rv.tab==="clips"?`<select class="sel-in" data-f="artist" aria-label="Filtrar por artista"><option value="">Todos los artistas</option>${artists().filter(a=>all.some(p=>has(p,slug(a)))).map(a=>`<option${rv.artist===a?" selected":""}>${esc(a)}</option>`).join("")}</select><select class="sel-in" data-f="sort" aria-label="Ordenar"><option value="new"${rv.sort==="new"?" selected":""}>Más recientes primero</option><option value="old"${rv.sort==="old"?" selected":""}>Más antiguos primero</option><option value="title"${rv.sort==="title"?" selected":""}>Por título</option><option value="price"${rv.sort==="price"?" selected":""}>Por importe</option></select>
  <span class="push"></span><div class="seg"><button data-mode="grid" class="${rv.mode==="grid"?"on":""}" aria-label="Cuadrícula">${I("grid")}</button><button data-mode="list" class="${rv.mode==="list"?"on":""}" aria-label="Lista">${I("list")}</button></div>
  ${sel?"":`<button class="btn" id="shs">Seleccionar</button>`}`:rv.tab==="time"?"":`<select class="sel-in" data-f="asort" aria-label="Ordenar artistas">${[["first","Orden de llegada"],["alpha","Alfabético (A-Z)"],["count","Más vídeos primero"],["recent","Última publicación"],["price","Más facturado"]].map(o=>`<option value="${o[0]}"${rv.asort===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select>`)+`</div>`;
  visIds=l.map(p=>p.id);
@@ -1039,10 +1049,12 @@ function vReal(){
  let body;
  if(rv.tab==="clips")body=rv.mode==="grid"?grid(l):rows(l);
  else if(rv.tab==="time")body=vTimeX(all);
+ else if(rv.tab==="foto")body=fl.length?phCards(fl):`<div class="empty">Aún no hay trabajos de fotografía entregados.</div>`;
+ else if(rv.tab==="cli")body=cls.length?cliRows(cls):`<div class="empty">Aún no hay clientes.</div>`;
  else{const m={};artists().forEach(a=>{const j=all.filter(p=>has(p,slug(a)));if(j.length)m[a]=j});let k=Object.keys(m);const so=rv.asort,tl=a=>sum(m[a],()=>true),al=(x,y)=>x.localeCompare(y,"es");
   if(so==="alpha")k.sort(al);else if(so==="count")k.sort((x,y)=>m[y].length-m[x].length||al(x,y));else if(so==="recent")k.sort((x,y)=>(m[y][0].pub||"").localeCompare(m[x][0].pub||"")||al(x,y));else if(so==="price")k.sort((x,y)=>tl(y)-tl(x)||al(x,y));
   body=`<div class="grid">${k.map(a=>`<a class="card" href="#a-${slug(a)}">${thumb(m[a][0])}<div class="cm"><div class="ct">${esc(a)}</div><div class="cs">${m[a].length} vídeo${m[a].length>1?"s":""}</div></div></a>`).join("")}</div>`}
- return `<div class="hd"><h1>Realizados</h1><p class="sub">${all.length} videoclips entregados.</p></div>${ctl}${bulkBar}${body}`}
+ return `<div class="hd"><h1>Realizados</h1><p class="sub">${all.length} videoclip${all.length===1?"":"s"}${fl.length?` · ${fl.length} trabajo${fl.length===1?"":"s"} de fotografía`:""} · ${cls.length} cliente${cls.length===1?"":"s"}</p></div>${ctl}${bulkBar}${body}`}
 
 const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
 function vTimeX(all){return vHeat()+vTime(all)}
@@ -1215,11 +1227,13 @@ async function makeDoc(kind,jobs,cn){
  const r=await saveFile(num+".html",htmlDoc(kind+" "+num,body),"text/html");
  savedMsg(r,kind+" "+num+" guardado. Ábrelo e imprímelo como PDF");
  if(!iss.name)setTimeout(()=>toast("Completa tus datos de facturación en Ajustes"),3200)}
-function vClientes(){const l=clientsList();return `<div class="hd hdr"><div><h1>Clientes</h1><p class="sub">Marcas, productoras y personas que contratan tus trabajos.</p></div><button class="btn pri" id="cl-new">Añadir cliente</button></div>${l.length?`<div class="list">${l.map(c=>{const t=sum(c.l,()=>true),w=sum(c.l,x=>!x.paid);return `<a class="li" href="#c-${c.k}"><div><b style="text-transform:uppercase">${esc(c.n)}</b><small>${c.l.length} trabajo${c.l.length===1?"":"s"}</small></div><div class="r"><span>${eur(t)}</span>${w?`<span class="chip wait">${eur(w)} por cobrar</span>`:""}${I("chev",16)}</div></a>`}).join("")}</div>`:`<div class="empty">Aún no hay clientes. Añade uno aquí o rellena «Cliente o marca» al editar un trabajo.</div>`}`}
+function cliRows(l){return `<div class="list">${l.map(c=>{const t=sum(c.l,()=>true),w=sum(c.l,x=>!x.paid);return `<a class="li" href="#c-${c.k}"><div><b style="text-transform:uppercase">${esc(c.n)}</b><small>${c.l.length} trabajo${c.l.length===1?"":"s"}</small></div><div class="r"><span>${eur(t)}</span>${w?`<span class="chip wait">${eur(w)} por cobrar</span>`:""}${I("chev",16)}</div></a>`}).join("")}</div>`}
+function vClientes(){const l=clientsList();return `<div class="hd hdr"><div><h1>Clientes</h1><p class="sub">Marcas, productoras y personas que contratan tus trabajos.</p></div><button class="btn pri" id="cl-new">Añadir cliente</button></div>${l.length?cliRows(l):`<div class="empty">Aún no hay clientes. Añade uno aquí o rellena «Cliente o marca» al editar un trabajo.</div>`}`}
 function vCliente(k){const c=clientsList().find(x=>x.k===k);if(!c)return `<div class="empty">No se encuentra este cliente. <a href="#clientes" style="text-decoration:underline">Volver</a></div>`;
  const d=EX.clients[k]||{},l=c.l.slice().sort(byNew);
  return `<a class="back" href="#clientes">${I("back")}Clientes</a><div class="hd hdr"><div><h1 style="text-transform:uppercase">${esc(c.n)}</h1><p class="sub">${l.length} trabajo${l.length===1?"":"s"}</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="cl-pres" data-k="${k}">Presupuesto de lo en curso</button><button class="btn pri" id="cl-fact" data-k="${k}">Factura de lo pendiente de cobro</button></div></div>
  <div class="stats"><div class="stat"><small>Trabajos</small><b>${l.length}</b></div><div class="stat"><small>Cobrado</small><b>${eur(sumG(l))}</b></div><div class="stat"><small>Por cobrar</small><b>${eur(sumO(l))}</b></div></div>
+ ${l.some(isF)?`<section class="sec"><div class="sh"><h2>Fotografía</h2></div>${phCards(l.filter(isF))}</section>`:""}
  <section class="sec"><div class="sh"><h2>Trabajos</h2></div>${l.length?`<div class="list">${l.map(x=>`<a class="li" href="#v-${x.id}" data-sw="${x.id}"><div><b>${esc(x.title)}</b><small>${esc(x.artist)}</small></div><div class="r">${chip(x)}<span>${eur(x.price)}</span></div></a>`).join("")}</div>`:`<div class="empty list">Aún no tiene trabajos.</div>`}</section>
  <section class="sec"><div class="sset"><div class="sh2"><span class="ic">${I("doc",20)}</span><div><h2>Datos de facturación</h2><p>Salen en los presupuestos y facturas de este cliente.</p></div></div>
  <label for="cl-nif">NIF o CIF</label><input id="cl-nif" value="${esc(d.nif||"")}"><label for="cl-addr">Dirección</label><textarea id="cl-addr" rows="2">${esc(d.address||"")}</textarea><label for="cl-mail">Correo</label><input id="cl-mail" type="email" value="${esc(d.email||"")}">
@@ -1361,6 +1375,7 @@ document.addEventListener("click",e=>{
  if(b=t.closest(".js-add")){openForm(null,null,location.hash==="#fotografia"?{kind:"foto"}:undefined);return}
  if(b=t.closest("#f .kseg [data-kind]")){$("#f-kind").value=b.dataset.kind;kindVis();$("#f").dataset.dirty=1;return}
  if(t.closest("#ph-new")){openForm(null,null,{kind:"foto"});return}
+ if(b=t.closest("[data-phpick]")){e.preventDefault();phPick(b.dataset.phpick);return}
  if(b=t.closest("[data-phv]")){const[j,i]=b.dataset.phv.split("|");phOpen(j,+i);return}
  if(t.closest("[data-phx]")){phClose();return}
  if(b=t.closest("[data-phn]")){if(phv){phv.i+=+b.dataset.phn;phShow()}return}
