@@ -1115,7 +1115,7 @@ function vReal(){
 
 const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
 function vTimeX(all){return vHeat()+vTime(all)}
-function vTime(all){const m={};all.forEach(p=>{const k=p.pub?p.pub.slice(0,7):"";(m[k]=m[k]||[]).push(p)});const ks=Object.keys(m).filter(k=>k).sort();let months=[];
+function vTime(all){const m={};all.forEach(p=>{const d=fdate(p),k=d?d.slice(0,7):"";(m[k]=m[k]||[]).push(p)});const ks=Object.keys(m).filter(k=>k).sort();let months=[];
  if(ks.length){let[y,mo]=ks[0].split("-").map(Number);const[ey,em]=ks[ks.length-1].split("-").map(Number);while(y<ey||(y===ey&&mo<=em)){months.push(y+"-"+String(mo).padStart(2,"0"));mo++;if(mo>12){mo=1;y++}}}
  months.reverse();if(m[""])months.push("");const mx=Math.max(1,...months.map(k=>(m[k]||[]).length));
  return `<div class="tl">${months.map(k=>{const j=m[k]||[],lab=k?cap(new Date(k+"-01T00:00").toLocaleDateString("es-ES",{month:"long",year:"numeric"})):"Sin fecha de publicación";return `<div class="tlr${j.length?"":" z"}"><div class="tld"><b>${lab}</b><span class="mu">${j.length?(j.every(isF)?j.length+" sesión"+(j.length>1?"es":"")+" de fotos":j.some(isF)?j.length+" trabajo"+(j.length>1?"s":""):j.length+" vídeo"+(j.length>1?"s":"")):"Sin trabajos"}</span><span class="meter"><i class="p" style="width:${j.length/mx*100}%"></i></span></div><div class="tlc">${j.map(p=>`<a class="tli" href="#v-${p.id}">${thumb(p)}<div style="min-width:0"><b>${esc(p.title)}</b><span>${esc(p.artist)}</span></div></a>`).join("")}</div></div>`}).join("")}</div>`}
@@ -1156,7 +1156,7 @@ function vPend(){
  return `<div class="hd"><h1>Pendientes</h1><p class="sub">${l.length} trabajos en curso. Arrastra cada proyecto entre columnas para cambiar su fase.</p></div>${al.length?`<section class="sec" style="margin-top:0;margin-bottom:22px"><div class="sh"><h2>Avisos</h2></div>${alertList(al)}</section>`:""}${seg}${body}`}
 
 function ecoStats(){
- const bs=rv.eb==="paid",dt=p=>bs?(p.paidOn||p.pub):p.pub,a=act().filter(p=>+p.price>0&&(!bs||got(p)>0));
+ const bs=rv.eb==="paid",dt=p=>bs?(p.paidOn||fdate(p)):fdate(p),a=act().filter(p=>+p.price>0&&(!bs||got(p)>0));
  const yrs=[...new Set(a.filter(p=>dt(p)).map(p=>dt(p).slice(0,4)))].sort().reverse();
  const ey=rv.ey==="all"||yrs.includes(rv.ey)?rv.ey:"all";
  const l=ey==="all"?a:a.filter(p=>(dt(p)||"").slice(0,4)===ey);
@@ -1169,31 +1169,31 @@ function ecoStats(){
  const lab=k=>!k?"Sin fecha":ey==="all"?k:new Date(k+"-01T00:00").toLocaleDateString("es-ES",{month:"short"}).replace(".","");
  let prev=null,prevLab="";if(ey!=="all"){const py=String(+ey-1);prevLab=py;const pt=Array(12).fill(0);a.forEach(p=>{const d=dt(p)||"";if(d.slice(0,4)===py)pt[+d.slice(5,7)-1]+=+p.price||0});prev=keys.map((k,i)=>k?pt[i]:0);if(!prev.some(v=>v>0))prev=null}
  const bars=ecoChart(keys,bk,lab,prev,prevLab)||keys.map(k=>{const b=bk[k]||{c:0,w:0};return `<div class="mrow"><span class="ml">${lab(k)}</span><span class="meter" role="img" aria-label="${lab(k)}: ${eur(b.c)} cobrado, ${eur(b.w)} por cobrar"><i class="p" style="width:${b.c/mx*100}%"></i><i class="w" style="width:${b.w/mx*100}%"></i></span><span class="mv">${b.c+b.w?eur(b.c+b.w):"–"}</span></div>`}).join("");
- const g={};l.forEach(p=>{const n=names(p)[0],k=slug(n),x=g[k]=g[k]||{n,c:0,t:0};x.c++;x.t+=+p.price});
+ const g={};l.forEach(p=>{const n=names(p)[0],k=slug(n),x=g[k]=g[k]||{n,c:0,t:0,f:true};x.c++;x.t+=+p.price;if(!isF(p))x.f=false});
  const all=Object.values(g),top=all.sort((x,y)=>y.c-x.c||y.t-x.t).slice(0,5);
  const det=keys.filter(k=>bk[k]).slice().reverse().map(k=>{const js=l.filter(p=>keyOf(p)===k).sort(byNew),b=bk[k];return `<details class="art" data-k="${k}"${rv.mo===k?" open":""}><summary><b>${lab(k)==="Sin fecha"?"Sin fecha de publicación":ey==="all"?k:new Date(k+"-01T00:00").toLocaleDateString("es-ES",{month:"long",year:"numeric"})}</b><span><b style="text-transform:none">${eur(b.c+b.w)}</b>${b.w?` <span class="mu">${eur(b.w)} por cobrar</span>`:""}</span></summary><div class="in">${js.map(p=>`<a class="li" href="#v-${p.id}"><div><b>${esc(p.title)}</b><small>${esc(p.artist)}${dt(p)?" · "+fmt(dt(p)):""}${!p.paid&&got(p)>0?" · cobrado "+eur(got(p)):""}</small></div><div class="r">${eur(bs?got(p):p.price)}${chip(p)}</div></a>`).join("")}</div></details>`}).join("");
  return `<section class="sec"><div class="sh"><h2>Estadísticas</h2><span style="display:flex;gap:8px;flex-wrap:wrap"><select class="sel-in" data-f="ey" aria-label="Año"><option value="all"${ey==="all"?" selected":""}>Todos los años</option>${yrs.map(y=>`<option${ey===y?" selected":""}>${y}</option>`).join("")}</select></span></div>
- <div class="stats"><div class="stat"><small>Ticket medio</small><b>${eur(avg)}</b></div><div class="stat"><small>Trabajos con importe</small><b>${l.length}</b></div><div class="stat"><small>Artistas</small><b>${all.length}</b></div></div>
- <div class="two2"><div class="card2"><div class="sh"><h2>Facturado ${ey==="all"?"por año":"por mes"}</h2></div>${bars||`<div class="empty">Sin datos.</div>`}<p class="mu" style="font-size:12.5px;margin-top:10px">Se cuenta por ${bs?"la fecha de cobro (solo trabajos cobrados)":"la fecha de publicación del vídeo"}. Toca un mes para ver sus videoclips.${prev?" La línea discontinua es el total del año anterior.":""}</p></div>
- <div class="card2"><div class="sh"><h2>Artistas que más repiten</h2></div>${top.length?top.map(x=>`<div class="rk"><a class="ul" href="#a-${slug(x.n)}">${esc(x.n)}</a><span><b>${x.c} trabajo${x.c>1?"s":""}</b> <span class="mu">${eur(x.t)}</span></span></div>`).join(""):`<div class="empty">Sin datos.</div>`}</div></div>
+ <div class="stats"><div class="stat"><small>Ticket medio</small><b>${eur(avg)}</b></div><div class="stat"><small>Trabajos con importe</small><b>${l.length}</b></div><div class="stat"><small>Artistas y clientes</small><b>${all.length}</b></div></div>
+ <div class="two2"><div class="card2"><div class="sh"><h2>Facturado ${ey==="all"?"por año":"por mes"}</h2></div>${bars||`<div class="empty">Sin datos.</div>`}<p class="mu" style="font-size:12.5px;margin-top:10px">Se cuenta por ${bs?"la fecha de cobro (solo trabajos cobrados)":"la fecha de publicación o entrega"}. Toca un mes para ver sus trabajos (vídeo y fotografía).${prev?" La línea discontinua es el total del año anterior.":""}</p></div>
+ <div class="card2"><div class="sh"><h2>Artistas y clientes que más repiten</h2></div>${top.length?top.map(x=>`<div class="rk"><a class="ul" href="#${x.f?"c":"a"}-${slug(x.n)}">${esc(x.n)}</a><span><b>${x.c} trabajo${x.c>1?"s":""}</b> <span class="mu">${eur(x.t)}</span></span></div>`).join(""):`<div class="empty">Sin datos.</div>`}</div></div>
  <div class="sh" style="margin-top:22px"><h2>Detalle por ${ey==="all"?"año":"mes"}</h2></div><div class="list">${det||`<div class="empty">Sin datos.</div>`}</div></section>`}
-function periodRows(y,qn){const rows=[];act().filter(p=>+p.price>0).forEach(p=>{const d=p.paid?(p.paidOn||p.pub):p.pub;if(y!=="all"){if(!d||d.slice(0,4)!==y)return;if(qn!=="0"&&Math.ceil(+d.slice(5,7)/3)!==+qn)return}rows.push({p,d:d||""})});return rows.sort((a,b)=>a.d.localeCompare(b.d))}
-function ecoExport(){const ys=[...new Set(act().flatMap(p=>[p.paidOn,p.pub]).filter(Boolean).map(d=>d.slice(0,4)))].sort().reverse();
+function periodRows(y,qn){const rows=[];act().filter(p=>+p.price>0).forEach(p=>{const d=p.paid?(p.paidOn||fdate(p)):fdate(p);if(y!=="all"){if(!d||d.slice(0,4)!==y)return;if(qn!=="0"&&Math.ceil(+d.slice(5,7)/3)!==+qn)return}rows.push({p,d:d||""})});return rows.sort((a,b)=>a.d.localeCompare(b.d))}
+function ecoExport(){const ys=[...new Set(act().flatMap(p=>[p.paidOn,fdate(p)]).filter(Boolean).map(d=>d.slice(0,4)))].sort().reverse();
  return `<section class="sec"><div class="sh"><h2>Exportar para la gestoría</h2></div><div class="card2"><p class="mu" style="margin:0 0 12px;font-size:14px">Lista de trabajos con importe del periodo: fecha de cobro, cliente, quién paga e importe. Los cobrados cuentan por su fecha de cobro y el resto por la de publicación.</p><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><select class="sel-in" data-f="xy" aria-label="Año"><option value="all"${rv.xy==="all"?" selected":""}>Todos los años</option>${ys.map(y=>`<option${rv.xy===y?" selected":""}>${y}</option>`).join("")}</select><select class="sel-in" data-f="xq" aria-label="Trimestre">${[["0","Todo el año"],["1","1.º trimestre"],["2","2.º trimestre"],["3","3.º trimestre"],["4","4.º trimestre"]].map(o=>`<option value="${o[0]}"${rv.xq===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select><button class="btn" id="xcsv">${I("copy")}Exportar CSV</button><button class="btn" id="xprint">${I("ext")}Informe imprimible</button><button class="btn" id="xgcsv">${I("copy")}Gastos CSV</button></div></div></section>`}
 function vEco(){
  const a=act(),c=sumG(a),pe=sumO(a),lp=a.filter(p=>!p.paid&&+p.price>0).sort(byNew);
- const gm={};a.forEach(p=>{const sh=sharesOf(p),parts=sh.length?sh:[{n:names(p)[0],v:+p.price||0}];parts.forEach(x=>{const k=slug(x.n);(gm[k]=gm[k]||{n:x.n,l:[]}).l.push({p,v:x.v})})});
- const grp=Object.keys(gm).map(k=>{const l=gm[k].l.sort((x,y)=>x.p.n-y.p.n);return{n:gm[k].n,l,c:l.reduce((t,e)=>t+e.v*fr(e.p),0),w:l.reduce((t,e)=>t+e.v*(1-fr(e.p)),0)}}).sort((x,y)=>(y.c+y.w)-(x.c+x.w));
+ const gm={};a.forEach(p=>{const sh=sharesOf(p),parts=sh.length?sh:[{n:names(p)[0],v:+p.price||0}];parts.forEach(x=>{const k=slug(x.n);(gm[k]=gm[k]||{n:x.n,l:[],f:true}).l.push({p,v:x.v});if(!isF(p))gm[k].f=false})});
+ const grp=Object.keys(gm).map(k=>{const l=gm[k].l.sort((x,y)=>x.p.n-y.p.n);return{n:gm[k].n,f:gm[k].f,l,c:l.reduce((t,e)=>t+e.v*fr(e.p),0),w:l.reduce((t,e)=>t+e.v*(1-fr(e.p)),0)}}).sort((x,y)=>(y.c+y.w)-(x.c+x.w));
  const cal=cobroAlerts();
  const mx=Math.max(1,...grp.map(x=>x.c+x.w));
- return `<div class="hd"><h1>Economía</h1><p class="sub">Cobros de los trabajos realizados y pendientes.</p></div>
+ return `<div class="hd"><h1>Economía</h1><p class="sub">Cobros de vídeo y fotografía, realizados y pendientes.${a.some(isF)?` Vídeo: <b>${eur(sumG(a.filter(p=>!isF(p))))}</b> cobrado · Fotografía: <b>${eur(sumG(a.filter(isF)))}</b> cobrado.`:""}</p></div>
  <div class="stats"><div class="stat go" role="button" tabindex="0" data-go="eco-art"><small>Total cobrado</small><b>${eur(c)}</b></div><div class="stat go" role="button" tabindex="0" data-go="eco-pend"><small>Pendiente de cobro</small><b>${eur(pe)}</b></div><div class="stat go" role="button" tabindex="0" data-go="eco-art"><small>Total facturado</small><b>${eur(c+pe)}</b></div></div>
  ${cal.length?`<section class="sec" style="margin-top:0;margin-bottom:22px"><div class="sh"><h2>Cobros con retraso</h2></div>${alertList(cal)}</section>`:""}
  ${ecoStats()}
  ${ecoProfit()}
  ${ecoExport()}
  <section class="sec" id="eco-pend"><div class="sh"><h2>Pendientes de cobro</h2></div>${lp.length?`<div class="list">${lp.map(p=>`<div class="li" data-sw="${p.id}"><div><b>${esc(p.title)}</b><small>${credit(p)}${got(p)>0?" · ya cobrado "+eur(got(p))+" de "+eur(p.price):""}</small></div><div class="r">${eur(owe(p))}<button class="btn sm" data-paid="${p.id}">Marcar cobrado</button></div></div>`).join("")}</div>`:`<div class="empty list">No tienes cobros pendientes.</div>`}</section>
- <section class="sec" id="eco-art"><div class="sh"><h2>Cobros por artista</h2></div><div class="list">${grp.map(x=>`<details class="art"><summary><a class="al" href="#a-${slug(x.n)}" aria-label="Abrir perfil de ${esc(x.n)}"><b>${esc(x.n)}</b>${I("chev",16)}</a><span><b style="text-transform:none">${eur(x.c)}</b>${x.w?` <span class="mu">y ${eur(x.w)} por cobrar</span>`:""}</span><span class="meter" role="img" aria-label="${eur(x.c)} cobrado, ${eur(x.w)} por cobrar"><i class="p" style="width:${x.c/mx*100}%"></i><i class="w" style="width:${x.w/mx*100}%"></i></span></summary><div class="in">${x.l.map(e=>`<div class="li" data-sw="${e.p.id}"><div><b>${esc(e.p.title)}</b><small>${st(e.p).t}</small></div><div class="r">${eur(e.v)}<button class="ib" data-edit="${e.p.id}" aria-label="Editar">${I("edit")}</button></div></div>`).join("")}</div></details>`).join("")}</div></section>`}
+ <section class="sec" id="eco-art"><div class="sh"><h2>Cobros por artista y cliente</h2></div><div class="list">${grp.map(x=>`<details class="art"><summary><a class="al" href="#${x.f?"c":"a"}-${slug(x.n)}" aria-label="Abrir perfil de ${esc(x.n)}"><b>${esc(x.n)}</b>${I("chev",16)}</a><span><b style="text-transform:none">${eur(x.c)}</b>${x.w?` <span class="mu">y ${eur(x.w)} por cobrar</span>`:""}</span><span class="meter" role="img" aria-label="${eur(x.c)} cobrado, ${eur(x.w)} por cobrar"><i class="p" style="width:${x.c/mx*100}%"></i><i class="w" style="width:${x.w/mx*100}%"></i></span></summary><div class="in">${x.l.map(e=>`<div class="li" data-sw="${e.p.id}"><div><b>${esc(e.p.title)}</b><small>${st(e.p).t}</small></div><div class="r">${eur(e.v)}<button class="ib" data-edit="${e.p.id}" aria-label="Editar">${I("edit")}</button></div></div>`).join("")}</div></details>`).join("")}</div></section>`}
 
 function vFicha(id){
  const p=find(id);if(!p||p.del)return `<div class="empty">No se encuentra este trabajo. <a href="#realizados" style="text-decoration:underline">Volver a Realizados</a></div>`;
@@ -1390,7 +1390,7 @@ function openExp(id,job){const x=id?EX.exp.find(e=>e.id===id):null,v=k=>esc(x&&x
   if(!c){toast("Escribe el concepto");return false}if(!(a>0)){toast("Pon un importe mayor que 0");return false}if(!g("d")){toast("Elige la fecha");return false}
   const o={concept:c,amount:Math.round(a*100)/100,date:g("d"),cat:g("k"),job:g("j"),note:g("n")};if(x)Object.assign(x,o);else EX.exp.push(Object.assign({id:"x"+Date.now().toString(36)},o));psave();render(1);toast(x?"Gasto guardado":"Gasto añadido")})}
 function ecoProfit(){
- const bs=rv.eb==="paid",dt=p=>bs?(p.paidOn||p.pub):p.pub,a=act().filter(p=>+p.price>0&&(!bs||got(p)>0));
+ const bs=rv.eb==="paid",dt=p=>bs?(p.paidOn||fdate(p)):fdate(p),a=act().filter(p=>+p.price>0&&(!bs||got(p)>0));
  const yrs=[...new Set(a.filter(p=>dt(p)).map(p=>dt(p).slice(0,4)))],ey=rv.ey==="all"||yrs.includes(rv.ey)?rv.ey:"all";
  const inY=d=>!!d&&(ey==="all"||d.slice(0,4)===ey),kOf=d=>ey==="all"?d.slice(0,4):d.slice(0,7),inc={},gas={};
  a.forEach(p=>{const d=dt(p);if(inY(d)){const k=kOf(d);inc[k]=(inc[k]||0)+(bs?got(p):+p.price||0)}});
@@ -1592,6 +1592,8 @@ function shClose(id){const o=$("#"+id);if(!o.classList.contains("open")||o.class
 function softClose(id){const f=$("#"+id+" form");if(f&&f.dataset.dirty){const m=$("#"+id+" .modal");m.classList.remove("bump");void m.offsetWidth;m.classList.add("bump");toast("Tienes cambios sin guardar. Pulsa Cancelar para descartarlos");return}id==="ov"?closeForm():closeModal2()}
 function closeForm(){shClose("ov")}
 const isF=p=>!!p&&p.kind==="foto";
+/* fecha del trabajo para estadísticas: publicación o entrega; si falta, la del rodaje o sesión, y si no la del cobro */
+const fdate=p=>p.pub||p.shoot||p.paidOn||"";
 function kindVis(){const f=$("#f-kind").value==="foto";document.querySelectorAll("#f .kseg button").forEach(b=>b.classList.toggle("on",(b.dataset.kind||"")===(f?"foto":"")));
  const L=(id,v,ft)=>{const e=document.querySelector(`#f label[for="${id}"]`);if(e)e.textContent=f?ft:v};
  L("f-artist","Artista","Cliente");L("f-yt","Enlace (YouTube, Instagram…)","Enlace de la galería (Pixieset, Instagram…)");L("f-shoot","Fecha de rodaje","Fecha de la sesión");L("f-time","Hora de grabación","Hora");L("f-pub","Publicado el","Entregado el");L("f-dl","Límite de edición","Límite de entrega");
