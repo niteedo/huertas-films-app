@@ -683,7 +683,7 @@ main.swiping{position:relative;z-index:2;background:var(--bg);min-height:100vh;b
 .phf::after{display:none}
 .pfk{margin:0 0 16px}
 .pfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.pfc{display:block;text-align:left;padding:0;border:0;background:none;color:inherit;cursor:pointer;font:inherit}
+.pfc{display:block;min-width:0}.pfc-i{width:100%;padding:0;border:0;cursor:pointer;font:inherit;color:inherit}.pfc-t a{color:inherit;text-decoration:none}.pfc-t a:active{opacity:.6}.pfc-t i a{text-decoration:underline;text-decoration-color:var(--ln);text-underline-offset:3px}
 .pfc-i{display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--sf2)}.pfc-i img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.pfc:hover .pfc-i img{transform:scale(1.03)}
 .pfc-e{display:grid;place-items:center;height:100%;color:var(--mu)}
 .pfc-t{display:block;padding:10px 2px 0}.pfc-t b{display:block;font-size:16px;text-transform:uppercase;letter-spacing:.01em}.pfc-t i{display:block;font-style:normal;color:var(--mu);font-size:13.5px;margin-top:2px}
@@ -1253,7 +1253,7 @@ function pfKind(cl){return pfFotos().length?`<div class="hk pfk"><div class="seg
 function vPortF(cl){const all=pfFotos(),cls=[],seen={};all.forEach(p=>{const n=p.client||p.artist,k=slug(n);if(!seen[k]){seen[k]=1;cls.push(n)}});
  const l=all.filter(p=>!rv.pff||slug(p.client||p.artist)===rv.pff);pfFIds=l.map(p=>p.id);
  const chips=cls.length>1?`<div class="pfbar"><div class="chips2"><button class="fchip${!rv.pff?" on":""}" data-pff="">Todos</button>${cls.map(n=>`<button class="fchip${rv.pff===slug(n)?" on":""}" data-pff="${slug(n)}">${esc(n)}</button>`).join("")}</div></div>`:"";
- const grid=l.length?`<div class="pfg">${l.map(p=>`<button type="button" class="pfc" data-pfph="${p.id}" aria-label="Ver fotos de ${esc(p.title)}"><span class="pfc-i">${p.cover?`<img src="${esc(p.cover)}" alt="" loading="lazy">`:`<span class="pfc-e">${I("camera",30)}</span>`}</span><span class="pfc-t"><b>${esc(p.title)}</b><i>${esc(p.client||p.artist)}${fdate(p)?" · "+fmt(fdate(p)):""}</i></span></button>`).join("")}</div>`:`<div class="empty">No hay sesiones de fotos en el portfolio.</div>`;
+ const grid=l.length?`<div class="pfg">${l.map(p=>{const cn=p.client||p.artist;return `<div class="pfc"><button type="button" class="pfc-i" data-pfph="${p.id}" aria-label="Ver fotos de ${esc(p.title)}">${p.cover?`<img src="${esc(p.cover)}" alt="" loading="lazy">`:`<span class="pfc-e">${I("camera",30)}</span>`}</button><span class="pfc-t">${cl?`<b>${esc(p.title)}</b><i>${esc(cn)}${fdate(p)?" · "+fmt(fdate(p)):""}</i>`:`<a href="#v-${p.id}"><b>${esc(p.title)}</b></a><i><a href="#c-${slug(cn)}">${esc(cn)}</a>${fdate(p)?" · "+fmt(fdate(p)):""}</i>`}</span></div>`}).join("")}</div>`:`<div class="empty">No hay sesiones de fotos en el portfolio.</div>`;
  return `<div class="hd hdr"><div><h1>Portfolio</h1><p class="sub">${l.length} sesi${l.length===1?"ón":"ones"} de fotos</p></div><div class="acts pacts">${l.length?`<button class="btn pri" type="button" data-pfph="${l[0].id}" data-pfall="1">${I("screen",16)}Presentar</button>`:""}</div></div>${pfKind(cl)}${chips}${grid}`}
 let pfFIds=[];
 function vPort(){
