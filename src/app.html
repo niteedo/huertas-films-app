@@ -681,6 +681,12 @@ main.swiping{position:relative;z-index:2;background:var(--bg);min-height:100vh;b
 @media(max-width:860px){.tabsx .seg{display:flex;width:100%;box-sizing:border-box}.tabsx .seg button{flex:1 1 auto;padding-left:4px;padding-right:4px;font-size:13.5px;min-width:0}}
 @media(max-width:860px){.tabsx{flex:1 0 100%}}
 .phf::after{display:none}
+#f-phw .lbl{display:block;font-weight:600;font-size:14px;margin:14px 0 8px}
+.fph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.fph:empty{display:none}.fph+.fph-add{margin-top:8px}
+.fph-i{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--sf2)}.fph-i img{width:100%;height:100%;object-fit:cover;display:block}
+.fph-x{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:rgba(0,0,0,.6);color:#fff}
+.fph-i i{position:absolute;left:4px;bottom:4px;font-style:normal;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff}
+#f label.fph-add{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;margin:8px 0 0;padding:10px 16px;font-size:15px;font-weight:600;cursor:pointer}
 .hedit{display:flex;flex-direction:column;align-items:center;gap:6px;margin:30px 0 8px}.hedit small{font-size:12.5px}
 #hgrid .hblk{position:relative;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .hblk>.banner,.hblk>.hk,.hblk>.hero,.hblk>.empty{margin-bottom:18px}
@@ -750,6 +756,7 @@ body.hed .hedit{display:none}
    <div class="seg kseg" role="group" aria-label="Tipo de trabajo"><button type="button" data-kind="">Vídeo</button><button type="button" data-kind="foto">Fotografía</button></div><input type="hidden" id="f-kind">
    <label for="f-title">Título</label><input id="f-title" required>
    <label for="f-artist">Artista</label><input id="f-artist" list="dl" required><datalist id="dl"></datalist><small class="mu" id="f-arth" style="display:block;margin-top:5px">En colaboraciones separa con ft, x, & o comas (Zasko ft Segrelles). Cada artista tendrá su perfil.</small>
+   <div id="f-phw" hidden><span class="lbl" id="f-phl">Fotos</span><div class="fph" id="f-phprev"></div><label class="btn fph-add" for="f-ph">Elegir fotos</label><input id="f-ph" type="file" accept="image/*" multiple hidden><small class="mu" id="f-phn" style="display:block;margin-top:6px">Se suben al guardar. La primera será la portada.</small></div>
    <label for="f-yt">Enlace (YouTube, Instagram…)</label><input id="f-yt" type="url" placeholder="https://youtu.be/...">
    <label for="f-desc">Descripción</label><textarea id="f-desc" rows="3"></textarea>
    <label for="f-files">Archivos y enlaces (uno por línea)</label><textarea id="f-files" rows="3" placeholder="Brief | https://drive.google.com/...&#10;Stills | https://..."></textarea>
@@ -1598,7 +1605,7 @@ function kindVis(){const f=$("#f-kind").value==="foto";document.querySelectorAll
  const L=(id,v,ft)=>{const e=document.querySelector(`#f label[for="${id}"]`);if(e)e.textContent=f?ft:v};
  L("f-artist","Artista","Cliente");L("f-yt","Enlace (YouTube, Instagram…)","Enlace de la galería (Pixieset, Instagram…)");L("f-shoot","Fecha de rodaje","Fecha de la sesión");L("f-time","Hora de grabación","Hora");L("f-pub","Publicado el","Entregado el");L("f-dl","Límite de edición","Límite de entrega");
  $("#f-yt").placeholder=f?"https://….pixieset.com/…":"https://youtu.be/...";$("#f-payer").placeholder=f?"Si no es el cliente (opcional)":"Si no es el artista (opcional)";
- $("#f-arth").hidden=f;$("#f-clw").hidden=f;$("#f-shw").hidden=f;$("#f-rolew").hidden=f;$("#f-port").closest("label").hidden=f;
+ $("#f-phw").hidden=!f;$("#f-phl").textContent=editId&&PH[editId]&&PH[editId].length?"Añadir más fotos ("+PH[editId].length+" ya subidas)":"Fotos";$("#f-arth").hidden=f;$("#f-clw").hidden=f;$("#f-shw").hidden=f;$("#f-rolew").hidden=f;$("#f-port").closest("label").hidden=f;
  const o=$('#f-stage option[value="rodaje"]');if(o)o.textContent=f?"Falta la sesión (Pendientes)":"Falta grabación (Pendientes)";
  $("#mt").textContent=f?(editId?"Editar fotografía":"Nueva fotografía"):(editId?"Editar trabajo":"Nuevo trabajo");$("#d-clip").textContent=f?"Borrar trabajo":"Borrar videoclip";$("#d-art").hidden=f}
 function payVis(){const pd=$("#f-paid").checked;$("#f-paidOn").parentNode.hidden=!pd;$("#f-due").parentNode.hidden=pd;$("#f-pago").parentNode.hidden=pd;const pr=num($("#f-price").value),pg=num($("#f-pago").value),r=$("#f-rest");r.hidden=pd||!(pg>0&&pr>0);if(!r.hidden)r.textContent=pg>=pr?"Ya está pagado entero: se marcará como cobrado.":"Quedan "+eur(pr-pg)+" por cobrar de "+eur(pr)+"."}
@@ -1616,7 +1623,7 @@ $("#ov").addEventListener("click",e=>{if(e.target.id==="ov")softClose("ov")});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeForm();closeModal2();closeMenus();if(reel)reelClose();if(pres)presClose();popHide()}});
 document.addEventListener("keydown",e=>{if(!pres)return;if(e.key==="ArrowRight")presNav(1);else if(e.key==="ArrowLeft")presNav(-1)});
 function openForm(id,art,pre){
- editId=id;const p=id?find(id):{title:"",artist:art||"",yt:"",pub:"",price:"",paid:false,rec:location.hash!=="#pendientes",shoot:"",time:"",place:"",dl:"",col:"",desc:""};
+ editId=id;fPhSet([]);if(id&&isF(find(id))&&PH[id]==null)phLoad(id);const p=id?find(id):{title:"",artist:art||"",yt:"",pub:"",price:"",paid:false,rec:location.hash!=="#pendientes",shoot:"",time:"",place:"",dl:"",col:"",desc:""};
  $("#mt").textContent=id?"Editar trabajo":"Nuevo trabajo";
  F.forEach(k=>$("#f-"+k).value=p[k]||"");$("#f-paid").checked=!!p.paid;$("#f-stage").value=p.rec?"entregado":(p.stage||"rodaje");$("#f-port").checked=p.port!==false;
  $("#f-tpl").innerHTML=TPLS.map((t,i)=>`<option value="${i}">${esc(t[0])}</option>`).join("");$("#dl").innerHTML=artists().map(a=>`<option value="${esc(a)}">`).join("");$("#dlc").innerHTML=clientsList().map(c=>`<option value="${esc(c.n)}">`).join("");
@@ -1630,7 +1637,14 @@ $("#f").addEventListener("submit",e=>{
  o.price=num(o.price);o.paid=$("#f-paid").checked;o.pago=o.paid?0:Math.max(0,num(o.pago));if(!o.paid&&o.price>0&&o.pago>=o.price){o.paid=true;o.pago=0}const sv=$("#f-stage").value;o.rec=sv==="entregado";o.stage=o.rec?((editId&&find(editId).stage)||"rodaje"):sv;o.port=$("#f-port").checked;if(o.kind==="foto"){o.port=false;o.client=o.artist;o.role="";o.shares=""}
  let id=editId;const was=id?!!find(id).paid:false;if(o.paid&&!o.paidOn&&!was)o.paidOn=todayStr();if(!o.paid)o.paidOn="";
  if(id){Object.assign(find(id),o)}else{id="p"+Date.now().toString(36);D.push(Object.assign({id,n:Math.max(-1,...D.map(p=>p.n))+1,star:false,del:0},o))}
- save();closeForm();render(1);toast("Cambios guardados")});
+ const up=o.kind==="foto"?fPh.map(x=>x.f):[];fPh=[];
+ save();closeForm();render(1);toast("Cambios guardados");if(up.length)phUpload(id,up)});
+/* fotos elegidas en el formulario: se suben al guardar el trabajo */
+let fPh=[];
+function fPhSet(l){fPh.forEach(x=>URL.revokeObjectURL(x.u));fPh=l;fPhPaint()}
+function fPhPaint(){const w=$("#f-phprev");if(!w)return;w.innerHTML=fPh.map((x,i)=>`<span class="fph-i"><img src="${x.u}" alt=""><button type="button" class="fph-x" data-fphx="${i}" aria-label="Quitar foto">${I("x",12)}</button>${i===0&&!(editId&&find(editId)&&find(editId).cover)?`<i>Portada</i>`:""}</span>`).join("");$("#f-phn").textContent=fPh.length?fPh.length+" foto"+(fPh.length===1?"":"s")+" elegida"+(fPh.length===1?"":"s")+". Se suben al guardar.":"Se suben al guardar. La primera será la portada.";document.querySelector('label[for="f-ph"]').textContent=fPh.length?"Añadir más":"Elegir fotos"}
+$("#f-ph").addEventListener("change",e=>{const add=[...e.target.files].filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|heic|webp)$/i.test(f.name)).map(f=>({f,u:URL.createObjectURL(f)}));e.target.value="";if(add.length){fPh=fPh.concat(add);fPhPaint();$("#f").dataset.dirty=1}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-fphx]");if(!b)return;e.preventDefault();const i=+b.dataset.fphx;URL.revokeObjectURL(fPh[i].u);fPh.splice(i,1);fPhPaint()});
 if(migrate())save();
 render();initSync();
 
