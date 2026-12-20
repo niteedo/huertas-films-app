@@ -113,7 +113,7 @@ details.art.flash{box-shadow:0 0 0 2px var(--s1);transition:box-shadow .3s}
 #tip{position:fixed;z-index:400;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:7px 10px;border-radius:9px;max-width:240px;display:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .hmw{overflow-x:auto;padding-bottom:6px}.hm{min-width:640px;width:100%;height:auto;display:block}
 .hm text{fill:var(--mu);font-size:11px;font-family:inherit}
-.hm .c{fill:var(--sf2);stroke:var(--ln);stroke-width:1}
+.hm .c{fill:var(--sf2);stroke:var(--ln);stroke-width:1}.hm .c[data-hd]{cursor:pointer}.hm .c[data-hd]:hover{stroke:var(--ink);stroke-width:1.5}
 .hm .c[data-l="1"]{fill:var(--s1);fill-opacity:.45;stroke:none}.hm .c[data-l="2"]{fill:var(--s1);fill-opacity:.65;stroke:none}.hm .c[data-l="3"]{fill:var(--s1);fill-opacity:.8;stroke:none}.hm .c[data-l="4"]{fill:var(--s1);stroke:none}
 .skel{display:grid;gap:14px}.skel i{display:block;border-radius:14px;background:linear-gradient(90deg,var(--sf2) 25%,var(--ln) 50%,var(--sf2) 75%);background-size:200% 100%;animation:sk 1.3s linear infinite}
 @keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
@@ -949,12 +949,16 @@ function heatmap(year){
  let cells="",ml="",lastM=-1;const mm=Array(12).fill(0);
  for(let i=0;i<days;i++){const d=new Date(+year,0,1+i),k=year+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),c=cnt[k]||0,col=Math.floor((i+off)/7),row=(i+off)%7;mm[d.getMonth()]+=c;
   if(d.getMonth()!==lastM&&row<=3||d.getMonth()!==lastM&&col===0){lastM=d.getMonth();ml+=`<text x="${L+col*C}" y="11">${d.toLocaleDateString("es-ES",{month:"short"}).replace(".","")}</text>`}
-  cells+=`<rect class="c" data-l="${c?Math.min(4,c):0}" x="${L+col*C}" y="${T+row*C}" width="10" height="10" rx="2" data-tip="${esc(fmt(k)+": "+(c?c+" trabajo"+(c>1?"s":""):"sin actividad"))}"/>`}
+  cells+=`<rect class="c" data-l="${c?Math.min(4,c):0}"${c?` data-hd="${k}"`:""} x="${L+col*C}" y="${T+row*C}" width="10" height="10" rx="2" data-tip="${esc(fmt(k)+": "+(c?c+" trabajo"+(c>1?"s":""):"sin actividad"))}"/>`}
  const best=mm.indexOf(Math.max(...mm)),tot=mm.reduce((a,b)=>a+b,0);
  const bt=tot?cap(new Date(+year,best,1).toLocaleDateString("es-ES",{month:"long"}))+" ("+mm[best]+")":"";
  return {svg:`<div class="hmw"><svg class="hm" viewBox="0 0 ${cols*C} ${T+7*C}" role="img" aria-label="Actividad de ${year}: ${tot} fechas">${ml}${cells}</svg></div>`,tot,bt}}
+function hmJobs(ds){return act().filter(p=>p.shoot===ds||(p.rec&&p.pub===ds))}
+function hmPop(el,ds){const jobs=hmJobs(ds),e=$("#pop");
+ e.innerHTML=`<div class="ph2"><b>${dayLabel(ds)}</b></div>`+jobs.map(p=>`<a class="li" href="#v-${p.id}"><div><b>${esc(p.title)}</b><small>${esc(p.artist)}</small></div><div class="r"><span class="chip ${p.shoot===ds?"rec":"ok"}">${p.shoot===ds?(isF(p)?"Sesión":"Rodaje"):"Entrega"}</span></div></a>`).join("");
+ e.dataset.d=ds;e.classList.add("open");const r=el.getBoundingClientRect(),w=e.offsetWidth,h=e.offsetHeight;let x=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2)),y=r.bottom+8;if(y+h>innerHeight-12)y=Math.max(12,r.top-h-8);e.style.left=x+"px";e.style.top=y+"px"}
 function vHeat(){const ys=[...new Set(act().map(p=>(p.shoot||(p.rec?p.pub:"")||"").slice(0,4)).filter(Boolean))].sort().reverse(),cy=todayStr().slice(0,4);if(!ys.includes(cy))ys.unshift(cy);const y=ys.includes(rv.hy)?rv.hy:ys[0],h=heatmap(y);
- return `<section class="sec" style="margin-top:0;margin-bottom:22px"><div class="sh"><h2>Actividad del año</h2><select class="sel-in" data-f="hy" aria-label="Año">${ys.map(a=>`<option${a===y?" selected":""}>${a}</option>`).join("")}</select></div><div class="card2">${h.svg}<p class="mu" style="font-size:12.5px;margin:8px 0 0">Cada cuadrado es un día con rodaje o entrega. Más oscuro, más trabajos ese día.${h.bt?" Mes más activo: <b>"+h.bt+"</b>.":" Aún no hay actividad este año."}</p></div></section>`}
+ return `<section class="sec" style="margin-top:0;margin-bottom:22px"><div class="sh"><h2>Actividad del año</h2><select class="sel-in" data-f="hy" aria-label="Año">${ys.map(a=>`<option${a===y?" selected":""}>${a}</option>`).join("")}</select></div><div class="card2">${h.svg}<p class="mu" style="font-size:12.5px;margin:8px 0 0">Cada cuadrado es un día con rodaje, sesión o entrega. Más oscuro, más trabajos ese día. Toca uno para ver qué hiciste.${h.bt?" Mes más activo: <b>"+h.bt+"</b>.":" Aún no hay actividad este año."}</p></div></section>`}
 function stripHTML(r){const it=(p,cl)=>`<a href="#v-${p.id}" aria-label="${esc(p.title)}"${cl?' tabindex="-1" aria-hidden="true"':""}>${thumb(p)}</a>`;
  if(r.length<=3)return `<div class="astrip" style="--n:${r.length}">${r.map(p=>it(p)).join("")}</div>`;
  return `<div class="astrip loop" data-n="${r.length}">${r.map(p=>it(p,1)).join("")}${r.map(p=>it(p)).join("")}${r.map(p=>it(p,1)).join("")}</div>`}
@@ -1460,6 +1464,8 @@ document.addEventListener("click",e=>{
  if(b=t.closest("[data-pfk]")){rv.pfk=b.dataset.pfk;render(1);return}
  if(b=t.closest("[data-pff]")){rv.pff=b.dataset.pff;render(1);return}
  if(b=t.closest("[data-pfph]")){const j=b.dataset.pfph;phEnsure(j).then(a=>{if(!a.length){toast("Esta sesión aún no tiene fotos");return}phOpen(j,0,true,pfFIds.length?pfFIds:[j])});return}
+ if(t.closest&&t.closest("svg.hm")){const sv=t.closest("svg.hm");let c=t.closest("[data-hd]");if(!c){let bd=18;sv.querySelectorAll("[data-hd]").forEach(r=>{const q=r.getBoundingClientRect(),d=Math.hypot(q.left+q.width/2-e.clientX,q.top+q.height/2-e.clientY);if(d<bd){bd=d;c=r}})}
+  if(c){const ds=c.dataset.hd,j=hmJobs(ds);tipHide();if(j.length===1){location.hash="#v-"+j[0].id}else if(j.length){if($("#pop").classList.contains("open")&&$("#pop").dataset.d===ds)popHide();else hmPop(c,ds)}}return}
  if(b=t.closest("[data-fmenu]")){e.preventDefault();const host=b.closest(".fmore"),had=host.querySelector(".menu");closeMenus();if(!had){host.insertAdjacentHTML("beforeend",fmenuHTML(find(b.dataset.fmenu)));{const m=host.querySelector(".menu"),r=m.getBoundingClientRect(),nb=document.querySelector("nav.tabs");const lim=innerHeight-(nb&&nb.offsetHeight?nb.offsetHeight:0)-12;if(r.bottom>lim)m.classList.add("up")}b.classList.add("open");b.setAttribute("aria-expanded","true")}return}
  if(b=t.closest("[data-menu]")){e.preventDefault();const host=b.closest("[data-id]");const had=host.querySelector(".menu");closeMenus();if(!had){host.insertAdjacentHTML("beforeend",menuHTML(b.dataset.menu));b.classList.add("open");b.setAttribute("aria-expanded","true");const f=host.querySelector(".menu button");if(f)f.focus()}return}
  if(!t.closest(".menu"))closeMenus();
