@@ -711,6 +711,26 @@ main.swiping{position:relative;z-index:2;background:var(--bg);min-height:100vh;b
 .stats.s4 .stat small{display:flex;align-items:center;gap:7px;font-size:14px}
 .stats.s4 .stat b{font-size:34px;margin-top:8px}
 .hblk>.stats{margin-bottom:18px}
+/* color por sección: lila, melocotón, azul y verde */
+[data-nav=inicio],[data-nav=portfolio],[data-nav=ajustes],.col[data-col=revision]{--tc:var(--t1);--wc:var(--w1)}
+[data-nav=realizados],[data-nav=fotografia],.col[data-col=rodaje]{--tc:var(--t2);--wc:var(--w2)}
+[data-nav=pendientes],[data-nav=captacion],.col[data-col=edicion]{--tc:var(--t3);--wc:var(--w3)}
+[data-nav=economia],[data-nav=clientes],[data-nav=papelera]{--tc:var(--t4);--wc:var(--w4)}
+.side .nv svg{color:var(--wc,currentColor)}
+.side .nv.on{background:var(--tc,var(--bg));color:var(--ink)}
+.tabs a svg{box-sizing:content-box;padding:3px 14px;border-radius:14px;transition:background .2s,color .2s}
+.tabs a.on{color:var(--ink)}.tabs a.on svg{background:var(--tc);color:var(--wc)}
+.col{background:color-mix(in srgb,var(--tc,transparent) 55%,transparent);padding:12px;border-radius:calc(var(--r) + 4px)}
+.col>.sh h2{display:flex;align-items:center;gap:8px}.col>.sh h2::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--wc)}
+.sset .ic{background:var(--t1);color:var(--w1)}
+.sset:nth-of-type(4n+2) .ic{background:var(--t2);color:var(--w2)}
+.sset:nth-of-type(4n+3) .ic{background:var(--t3);color:var(--w3)}
+.sset:nth-of-type(4n+4) .ic{background:var(--t4);color:var(--w4)}
+.meter .p{background:var(--w3)}
+.phs-c:nth-child(4n+1) .phs-e{background:var(--t1)}.phs-c:nth-child(4n+2) .phs-e{background:var(--t2)}.phs-c:nth-child(4n+3) .phs-e{background:var(--t3)}.phs-c:nth-child(4n+4) .phs-e{background:var(--t4)}
+.pfc:nth-child(4n+1) .pfc-e{background:var(--t1);color:var(--w1)}.pfc:nth-child(4n+2) .pfc-e{background:var(--t2);color:var(--w2)}.pfc:nth-child(4n+3) .pfc-e{background:var(--t3);color:var(--w3)}.pfc:nth-child(4n+4) .pfc-e{background:var(--t4);color:var(--w4)}
+.li .av.sm{width:40px;height:40px;font-size:15px;margin-right:2px}.list .li.cli{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px}.li.cli .r{white-space:nowrap}
+
 .pfk{margin:0 0 16px}
 .pfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .pfc{display:block;min-width:0}.pfc-i{width:100%;padding:0;border:0;cursor:pointer;font:inherit;color:inherit}.pfc-t a{color:inherit;text-decoration:none}.pfc-t a:active{opacity:.6}.pfc-t i a{text-decoration:underline;text-decoration-color:var(--ln);text-underline-offset:3px}
@@ -1348,7 +1368,7 @@ async function makeDoc(kind,jobs,cn){
  const r=await saveFile(num+".html",htmlDoc(kind+" "+num,body),"text/html");
  savedMsg(r,kind+" "+num+" guardado. Ábrelo e imprímelo como PDF");
  if(!iss.name)setTimeout(()=>toast("Completa tus datos de facturación en Ajustes"),3200)}
-function cliRows(l){return `<div class="list">${l.map(c=>{const t=sum(c.l,()=>true),w=sum(c.l,x=>!x.paid);return `<a class="li" href="#c-${c.k}"><div><b style="text-transform:uppercase">${esc(c.n)}</b><small>${c.l.length} trabajo${c.l.length===1?"":"s"}</small></div><div class="r"><span>${eur(t)}</span>${w?`<span class="chip wait">${eur(w)} por cobrar</span>`:""}${I("chev",16)}</div></a>`}).join("")}</div>`}
+function cliRows(l){return `<div class="list">${l.map(c=>{const t=sum(c.l,()=>true),w=sum(c.l,x=>!x.paid);return `<a class="li cli" href="#c-${c.k}"><span class="av sm" style="--ac:${acol(c.n)}">${esc(ini(c.n))}</span><div><b style="text-transform:uppercase">${esc(c.n)}</b><small>${c.l.length} trabajo${c.l.length===1?"":"s"}</small>${w?`<span class="chip wait" style="display:table;margin-top:6px">${eur(w)} por cobrar</span>`:""}</div><div class="r"><span>${eur(t)}</span>${I("chev",16)}</div></a>`}).join("")}</div>`}
 function vClientes(){const l=clientsList();return `<div class="hd hdr"><div><h1>Clientes</h1><p class="sub">Marcas, productoras y personas que contratan tus trabajos.</p></div><button class="btn pri" id="cl-new">Añadir cliente</button></div>${l.length?cliRows(l):`<div class="empty">Aún no hay clientes. Añade uno aquí o rellena «Cliente o marca» al editar un trabajo.</div>`}`}
 function vCliente(k){const c=clientsList().find(x=>x.k===k);if(!c)return `<div class="empty">No se encuentra este cliente. <a href="#clientes" style="text-decoration:underline">Volver</a></div>`;
  const d=EX.clients[k]||{},l=c.l.slice().sort(byNew);
