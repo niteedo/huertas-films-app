@@ -18,7 +18,7 @@ self.addEventListener("fetch", e => {
   const put = res => { if (res && res.ok) { const cp = res.clone(); caches.open(VERSION).then(c => c.put(r, cp)); } return res; };
   if (same && (r.mode === "navigate" || /\/(index\.html|config\.js|fb\.js|fb\.css)?$/.test(u.pathname))) {
     /* Primero la red (para recibir cambios); sin conexión, la copia guardada */
-    e.respondWith(fetch(r).then(put).catch(() => caches.match(r).then(m => m || caches.match("index.html"))));
+    e.respondWith(fetch(r, { cache: "no-cache" }).then(put).catch(() => caches.match(r).then(m => m || caches.match("index.html"))));
     return;
   }
   e.respondWith(caches.match(r).then(m => m || fetch(r).then(put)));
