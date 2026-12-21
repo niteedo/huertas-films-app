@@ -722,14 +722,15 @@ body.hed .rvq{opacity:1;transform:none}
 #hgrid~.hedit,.hd h1{transition:none}
 .hd:has(+ .hbar) h1,.hd:has(+ #hgrid) h1{background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 30%,var(--w1) 45%,var(--w2) 55%,var(--w3) 65%,var(--ink) 80%,var(--ink) 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fxShine 7s ease-in-out infinite}
 @keyframes fxShine{0%,15%{background-position:100% 0}60%,100%{background-position:0 0}}
-.mq{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;margin:0 -16px 22px;padding:14px 0;border-block:1px solid var(--ln);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mqw{position:relative;margin:0 -16px 22px;border-block:1px solid var(--ln)}.mqw::before,.mqw::after{content:"";position:absolute;top:0;bottom:0;width:28px;z-index:2;pointer-events:none;background:linear-gradient(90deg,var(--bg),transparent)}.mqw::before{left:0}.mqw::after{right:0;transform:scaleX(-1)}
+.mq{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;padding:14px 0}
 .mq::-webkit-scrollbar{display:none}.mq-t{display:flex;width:max-content;align-items:center}
 .mq-t a,.mq-d a{font-size:30px;font-weight:800;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap;color:var(--ink);text-decoration:none;transition:color .2s}
 .mq-t a:hover,.mq-t a:active{color:var(--c)}
 .mq-t i,.mq-d i{font-style:normal;margin:0 22px;font-size:18px;color:var(--w2)}
 .mq-d{display:flex;align-items:center}
 @keyframes fxMq{to{transform:translateX(-50%)}}
-@media(min-width:861px){.mq{margin:0 0 22px;border-radius:var(--r)}}
+@media(min-width:861px){.mqw{margin:0 0 22px}}
 .hero .sl.on .th img{animation:fxKb 14s ease-out both}
 @keyframes fxKb{from{transform:scale(1.001)}to{transform:scale(1.09)}}
 .card,.pfc,.phs-c,.stat.go,.hero,.pcard,.pcol-c,.job{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
@@ -1123,7 +1124,7 @@ function vInicio0(){
    return `<div class="stats s4">${t("#realizados","grid","Total",L.length)}${t("#pendientes","camera",fm?"Falta la sesión":"Por grabar",sg(["rodaje"]))}${t("#pendientes","edit",fm?"Por entregar":"Por editar",sg(["edicion","revision"]))}${t(fm?"#fotografia":"#realizados","check",fm?"Entregadas":"Realizados",L.filter(p=>p.rec).length)}</div>`},
   cinta:()=>{const m={};act().forEach(p=>{if(isF(p)){const n=(p.client||p.artist||"").trim();if(n)m["c"+slug(n)]={n,h:"#c-"+slug(n)}}else names(p).forEach(n=>{m["a"+slug(n)]={n,h:"#a-"+slug(n)}})});const l=Object.values(m);if(l.length<2)return "";
    const row=l.map((x,i)=>`<a href="${x.h}" style="--c:var(--w${i%4+1})">${esc(x.n)}</a><i aria-hidden="true">✦</i>`).join("");
-   return `<div class="mq" aria-label="Artistas y clientes"><div class="mq-t" style="--n:${l.length}">${row}<span aria-hidden="true" class="mq-d">${row.replace(/<a /g,'<a tabindex="-1" ')}</span></div></div>`},
+   return `<div class="mqw"><div class="mq" aria-label="Artistas y clientes"><div class="mq-t" style="--n:${l.length}">${row}<span aria-hidden="true" class="mq-d">${row.replace(/<a /g,'<a tabindex="-1" ')}</span></div></div></div>`},
   destacado:()=>!hl.length?(fm?`<div class="empty">Aún no hay sesiones de fotos entregadas.</div>`:""):`<div class="hero car" role="region" aria-roledescription="carrusel" aria-label="Trabajos destacados">${hl.map((x,k)=>`<a class="sl${k===heroI?" on":""}" href="#v-${x.id}" aria-hidden="${k===heroI?"false":"true"}" tabindex="${k===heroI?0:-1}">${thumb(x)}<div class="in"><small>${esc(x.artist)}</small><h2>${esc(x.title)}</h2><p>${esc(x.desc||"")}</p></div></a>`).join("")}${hl.length>1?`<button class="nv l" type="button" data-hero="-1" aria-label="Anterior">${I("back",20)}</button><button class="nv r" type="button" data-hero="1" aria-label="Siguiente">${I("back",20)}</button>`:""}</div>`,
   ultimos:()=>fm?(fr2.length>1?`<section class="sec"><div class="sh"><h2>Últimas fotografías</h2><a href="#fotografia">Ver todas</a></div>${phCards(fr2.slice(1,9))}</section>`:""):(vr.length>1?`<section class="sec"><div class="sh"><h2>Últimos trabajos</h2><span><a href="#portfolio">Portfolio</a> &nbsp; <a href="#realizados">Ver todos</a></span></div>${grid(vr.filter(p=>p!==hl[0]).slice(0,8))}</section>`:""),
   proximos:()=>next.length?`<section class="sec"><div class="sh"><h2>${fm?"Próximas sesiones":"Próximos rodajes"}</h2><a href="#pendientes">Ver pendientes</a></div><div class="list">${next.map(shootRow).join("")}</div></section>`:""
@@ -1148,6 +1149,7 @@ function mqInit(root){root.querySelectorAll(".mq:not([data-on])").forEach(m=>{m.
  const resume=()=>{clearTimeout(rt);rt=setTimeout(()=>{hold=false;pos=m.scrollLeft},2200)},stop=()=>{hold=true;clearTimeout(rt)};
  m.addEventListener("touchstart",stop,{passive:true});m.addEventListener("pointerdown",stop);["touchend","touchcancel","pointerup","mouseleave"].forEach(ev=>m.addEventListener(ev,resume,{passive:true}));
  m.addEventListener("wheel",()=>{stop();resume()},{passive:true});
+ {let dx=null,moved=0;m.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;dx=e.clientX;moved=0});addEventListener("pointermove",e=>{if(dx==null)return;const d=e.clientX-dx;dx=e.clientX;moved+=Math.abs(d);m.scrollLeft-=d;wrap()});addEventListener("pointerup",()=>{if(dx!=null){dx=null;resume()}});m.addEventListener("click",e=>{if(moved>6){e.preventDefault();e.stopPropagation();moved=0}},true)}
  m.addEventListener("scroll",()=>{if(hold){wrap();resume()}},{passive:true});
  requestAnimationFrame(()=>{m.scrollLeft=1;pos=1});
  const step=now=>{if(!m.isConnected)return;const dt=last?Math.min(64,now-last):16;last=now;if(!hold&&!FXR.matches&&!document.hidden){pos+=dt*.035;const h=half();if(h&&pos>=h)pos-=h;m.scrollLeft=pos}requestAnimationFrame(step)};requestAnimationFrame(step)})}
