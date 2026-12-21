@@ -700,6 +700,34 @@ main.swiping{position:relative;z-index:2;background:var(--bg);min-height:100vh;b
 .stats.s4 .stat small{display:flex;align-items:center;gap:7px;font-size:14px}
 .stats.s4 .stat b{font-size:34px;margin-top:8px}
 .hblk>.stats{margin-bottom:18px}
+/* ===== movimiento (inspirado en webs de galería: apariciones, cintas, degradados) ===== */
+.rvq{opacity:0;transform:translateY(18px)}
+.rv{animation:fxUp .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d,0ms)}
+@keyframes fxUp{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+body.hed .rvq{opacity:1;transform:none}
+.stats .stat::after{animation:fxWave 9s ease-in-out infinite alternate}
+.stats .stat:nth-child(2n)::after{animation-duration:11s;animation-direction:alternate-reverse}
+@keyframes fxWave{from{transform:translateX(-5%) scaleY(.92)}to{transform:translateX(5%) scaleY(1.08)}}
+#hgrid~.hedit,.hd h1{transition:none}
+.hd:has(+ .hbar) h1,.hd:has(+ #hgrid) h1{background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 30%,var(--w1) 45%,var(--w2) 55%,var(--w3) 65%,var(--ink) 80%,var(--ink) 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fxShine 7s ease-in-out infinite}
+@keyframes fxShine{0%,15%{background-position:100% 0}60%,100%{background-position:0 0}}
+.mq{overflow:hidden;margin:0 -16px 22px;padding:14px 0;border-block:1px solid var(--ln);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-t{display:flex;width:max-content;align-items:center;animation:fxMq calc(var(--n) * 3.2s + 10s) linear infinite}
+.mq-t a,.mq-d a{font-size:30px;font-weight:800;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap;color:var(--ink);text-decoration:none;transition:color .2s}
+.mq-t a:hover,.mq-t a:active{color:var(--c)}
+.mq-t i,.mq-d i{font-style:normal;margin:0 22px;font-size:18px;color:var(--w2)}
+.mq-d{display:flex;align-items:center}
+.mq:active .mq-t,.mq:hover .mq-t{animation-play-state:paused}
+@keyframes fxMq{to{transform:translateX(-50%)}}
+@media(min-width:861px){.mq{margin:0 0 22px;border-radius:var(--r)}}
+.hero .sl.on .th img{animation:fxKb 14s ease-out both}
+@keyframes fxKb{from{transform:scale(1.001)}to{transform:scale(1.09)}}
+.card,.pfc,.phs-c,.stat.go,.hero,.pcard,.pcol-c,.job{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.card:active,.pfc:active,.phs-c:active,.stat.go:active,.hero:active,.pcard:active,.pcol-c:active{transform:scale(.97);opacity:1}
+.tabs a.on svg{animation:fxPop .45s cubic-bezier(.3,1.7,.5,1)}
+@keyframes fxPop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.rvq{opacity:1;transform:none}.rv,.stats .stat::after,.hd h1,.mq-t,.hero .sl.on .th img,.tabs a.on svg{animation:none!important}.mq{overflow-x:auto}}
+
 /* color por sección: lila, melocotón, azul y verde */
 [data-nav=inicio],[data-nav=portfolio],[data-nav=ajustes],.col[data-col=revision]{--tc:var(--t1);--wc:var(--w1)}
 [data-nav=realizados],[data-nav=fotografia],.col[data-col=rodaje]{--tc:var(--t2);--wc:var(--w2)}
@@ -1071,7 +1099,7 @@ function heroStart(){clearInterval(heroT);heroT=null;const h=document.querySelec
 function heroToggle(id){const r=recs(),cur=new Set(heroList().map(p=>p.id));if(cur.has(id)){if(cur.size<2){toast("Tiene que quedar al menos un vídeo");return}cur.delete(id)}else cur.add(id);EX.hero={ids:cur.size===r.length?[]:[...cur]};psave();heroI=0;render(1)}
 function carBody(){const r=recs(),cur=new Set(heroList().map(p=>p.id)),all=cur.size===r.length;return `<p class="mu" style="margin:0 0 12px"><b>${all?"Todos los realizados":cur.size+" de "+r.length}</b> en la portada. Toca un vídeo para quitarlo o ponerlo.</p><div class="chips">${r.map(p=>`<button type="button" class="chp${cur.has(p.id)?" on":""}" data-hc="${p.id}" aria-pressed="${cur.has(p.id)}">${cur.has(p.id)?I("check",14):""}<span>${esc(p.title)}</span></button>`).join("")}</div>${all?"":`<div class="acts" style="margin-top:12px"><button type="button" class="btn sm" id="hp-all">Poner todos</button></div>`}`}
 function vInicio(){noMoney=true;try{return vInicio0()}finally{noMoney=false}}
-const HSEC=[["avisos","Avisos"],["modo","Vídeo / Fotografía"],["resumen","Resumen"],["destacado","Trabajo destacado"],["ultimos","Últimos trabajos"],["proximos","Próximos rodajes y sesiones"]];
+const HSEC=[["avisos","Avisos"],["modo","Vídeo / Fotografía"],["resumen","Resumen"],["cinta","Cinta de artistas y clientes"],["destacado","Trabajo destacado"],["ultimos","Últimos trabajos"],["proximos","Próximos rodajes y sesiones"]];
 function hOrder(){const c=EX.home||{},o=(c.order||[]).filter(k=>HSEC.some(x=>x[0]===k));HSEC.forEach((x,i)=>{if(!o.includes(x[0])){const pv=i?HSEC[i-1][0]:null,at=pv?o.indexOf(pv)+1:0;o.splice(at>0?at:o.length&&!pv?0:o.length,0,x[0])}});return{o,hide:c.hide||[]}}
 function vInicio0(){
  const a=act(),r=recs(),pe=a.filter(p=>!p.rec),al=alertsOf().concat(cobroAlerts(),leadAlerts()),bh=alertsOf().length?"#pendientes":cobroAlerts().length?"#economia":"#captacion";
@@ -1085,6 +1113,9 @@ function vInicio0(){
   modo:()=>hasF?`<div class="hk"><div class="seg"><button type="button" data-hk="" class="${fm?"":"on"}">${I("play",16)}Vídeo</button><button type="button" data-hk="foto" class="${fm?"on":""}">${I("camera",16)}Fotografía</button></div></div>`:"",
   resumen:()=>{const L=a.filter(p=>fm?isF(p):!isF(p)),sg=k=>L.filter(p=>!p.rec&&k.includes(stg(p))).length,t=(h,ic,lab,n)=>`<a class="stat go" href="${h}"><small>${I(ic,17)}${lab}</small><b>${n}</b></a>`;
    return `<div class="stats s4">${t("#realizados","grid","Total",L.length)}${t("#pendientes","camera",fm?"Falta la sesión":"Por grabar",sg(["rodaje"]))}${t("#pendientes","edit",fm?"Por entregar":"Por editar",sg(["edicion","revision"]))}${t(fm?"#fotografia":"#realizados","check",fm?"Entregadas":"Realizados",L.filter(p=>p.rec).length)}</div>`},
+  cinta:()=>{const m={};act().forEach(p=>{if(isF(p)){const n=(p.client||p.artist||"").trim();if(n)m["c"+slug(n)]={n,h:"#c-"+slug(n)}}else names(p).forEach(n=>{m["a"+slug(n)]={n,h:"#a-"+slug(n)}})});const l=Object.values(m);if(l.length<2)return "";
+   const row=l.map((x,i)=>`<a href="${x.h}" style="--c:var(--w${i%4+1})">${esc(x.n)}</a><i aria-hidden="true">✦</i>`).join("");
+   return `<div class="mq" aria-label="Artistas y clientes"><div class="mq-t" style="--n:${l.length}">${row}<span aria-hidden="true" class="mq-d">${row.replace(/<a /g,'<a tabindex="-1" ')}</span></div></div>`},
   destacado:()=>!hl.length?(fm?`<div class="empty">Aún no hay sesiones de fotos entregadas.</div>`:""):`<div class="hero car" role="region" aria-roledescription="carrusel" aria-label="Trabajos destacados">${hl.map((x,k)=>`<a class="sl${k===heroI?" on":""}" href="#v-${x.id}" aria-hidden="${k===heroI?"false":"true"}" tabindex="${k===heroI?0:-1}">${thumb(x)}<div class="in"><small>${esc(x.artist)}</small><h2>${esc(x.title)}</h2><p>${esc(x.desc||"")}</p></div></a>`).join("")}${hl.length>1?`<button class="nv l" type="button" data-hero="-1" aria-label="Anterior">${I("back",20)}</button><button class="nv r" type="button" data-hero="1" aria-label="Siguiente">${I("back",20)}</button>`:""}</div>`,
   ultimos:()=>fm?(fr2.length>1?`<section class="sec"><div class="sh"><h2>Últimas fotografías</h2><a href="#fotografia">Ver todas</a></div>${phCards(fr2.slice(1,9))}</section>`:""):(vr.length>1?`<section class="sec"><div class="sh"><h2>Últimos trabajos</h2><span><a href="#portfolio">Portfolio</a> &nbsp; <a href="#realizados">Ver todos</a></span></div>${grid(vr.filter(p=>p!==hl[0]).slice(0,8))}</section>`:""),
   proximos:()=>next.length?`<section class="sec"><div class="sh"><h2>${fm?"Próximas sesiones":"Próximos rodajes"}</h2><a href="#pendientes">Ver pendientes</a></div><div class="list">${next.map(shootRow).join("")}</div></section>`:""
@@ -1092,6 +1123,17 @@ function vInicio0(){
  const {o,hide}=hOrder();
  const nm=k=>HSEC.find(x=>x[0]===k)[1];
  return head+`<div class="hbar"><span>Arrastra las secciones</span><button type="button" class="btn sm pri" id="h-done">Hecho</button></div><div id="hgrid">${o.map(k=>{const x=B[k](),off=hide.includes(k);return `<div class="hblk${off?" hoff":""}${x?"":" hemp"}" data-hs="${k}"><button type="button" class="hx" data-hx="${k}" aria-label="${off?"Mostrar":"Ocultar"} ${nm(k)}">${off?"+":"−"}</button><span class="hlab">${nm(k)}${x?"":" · ahora vacía"}</span>${x}</div>`}).join("")}</div><div class="hedit"><button type="button" class="btn" id="h-ed">Editar inicio</button><small class="mu">o mantén pulsada una sección</small></div>`}
+
+/* efectos al entrar en una sección: aparición escalonada al hacer scroll y cifras que cuentan */
+const FXR=matchMedia("(prefers-reduced-motion: reduce)");let fxIO=null,fxN=0,fxT=0;
+function fxEnter(root){if(FXR.matches||!root)return;
+ if(!fxIO&&"IntersectionObserver"in window)fxIO=new IntersectionObserver(es=>{const now=performance.now();if(now-fxT>220){fxN=0}fxT=now;es.filter(e=>e.isIntersecting).forEach(e=>{const el=e.target;fxIO.unobserve(el);el.style.setProperty("--d",Math.min(fxN++,10)*55+"ms");el.classList.replace("rvq","rv")})},{rootMargin:"0px 0px -6% 0px"});
+ const els=root.querySelectorAll(".hblk,.stats .stat,.grid>.card,.list>.li,.list>details,.pfc,.phs-c,.col,.job,.sset,.tli,.pcard,.pcol,.acard,.card2,.shoot,.tlr");
+ els.forEach(el=>{if(!fxIO){return}el.classList.add("rvq");fxIO.observe(el)});
+ setTimeout(()=>root.querySelectorAll(".rvq:not(.rv)").forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.replace("rvq","rv")}),1600);
+ root.querySelectorAll(".stats .stat b").forEach(b=>fxCount(b))}
+function fxCount(b){const t=b.textContent.trim(),m=t.match(/^([\d.]+)(\s*€)?$/);if(!m)return;const v=+m[1].replace(/\./g,"");if(!v)return;const eu=!!m[2],f=n=>{const x=String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".");return eu?x+" €":x},t0=performance.now(),D=900;
+ b.textContent=f(0);const st=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(2,-10*k);b.textContent=k<1?f(v*e):t;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
 /* Inicio editable: mantener pulsada una sección la levanta y se puede arrastrar (como los iconos del iPhone) */
 let hT=null,hXY=null,hB=null,hY0=0,hDrag=false,hEnd=0,hCy=0,hAS=null;
 function hEnter(){if(document.body.classList.contains("hed"))return;document.body.classList.add("hed");try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}}
@@ -1490,7 +1532,7 @@ function render(keep){
  const h=viewHTML(v,true);swOpen=null;
  $("#view").innerHTML=h;initLoops($("#view"));{const vw=$("#view");if(vw.style.transform||vw.style.opacity){vw.style.transition="none";vw.style.transform="";vw.style.opacity=""}}
  $("#view").classList.toggle("anim",!keep&&!swipeBack&&!pushing);
- heroStart();applyBrand();popHide();
+ heroStart();applyBrand();popHide();if(!keep&&!swipeBack)fxEnter($("#view"));
  if(!keep)window.scrollTo(0,hideTop());requestAnimationFrame(nbUpd)}
 window.addEventListener("hashchange",()=>{closeForm();closeModal2();q="";$("#q").value="";sel=null;rv.ba=false;playing=null;rv.af="";if(location.hash==="#economia"){rv.ey=todayStr().slice(0,4);rv.mo=""}if(location.hash!=="#portfolio"){document.body.classList.remove("client","picking");pk=null;shown=null}const pu=pushOK();if(pu)pushMake();pushing=pu;render();pushing=false;if(wasBack)window.scrollTo(0,scr[location.hash||"#inicio"]||0);if(swipeBack)swipeEnd();nbUpd();if(pu)pushRun()});
 
