@@ -711,13 +711,12 @@ body.hed .rvq{opacity:1;transform:none}
 #hgrid~.hedit,.hd h1{transition:none}
 .hd:has(+ .hbar) h1,.hd:has(+ #hgrid) h1{background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 30%,var(--w1) 45%,var(--w2) 55%,var(--w3) 65%,var(--ink) 80%,var(--ink) 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fxShine 7s ease-in-out infinite}
 @keyframes fxShine{0%,15%{background-position:100% 0}60%,100%{background-position:0 0}}
-.mq{overflow:hidden;margin:0 -16px 22px;padding:14px 0;border-block:1px solid var(--ln);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.mq-t{display:flex;width:max-content;align-items:center;animation:fxMq calc(var(--n) * 3.2s + 10s) linear infinite}
+.mq{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;margin:0 -16px 22px;padding:14px 0;border-block:1px solid var(--ln);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq::-webkit-scrollbar{display:none}.mq-t{display:flex;width:max-content;align-items:center}
 .mq-t a,.mq-d a{font-size:30px;font-weight:800;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap;color:var(--ink);text-decoration:none;transition:color .2s}
 .mq-t a:hover,.mq-t a:active{color:var(--c)}
 .mq-t i,.mq-d i{font-style:normal;margin:0 22px;font-size:18px;color:var(--w2)}
 .mq-d{display:flex;align-items:center}
-.mq:active .mq-t,.mq:hover .mq-t{animation-play-state:paused}
 @keyframes fxMq{to{transform:translateX(-50%)}}
 @media(min-width:861px){.mq{margin:0 0 22px;border-radius:var(--r)}}
 .hero .sl.on .th img{animation:fxKb 14s ease-out both}
@@ -726,7 +725,7 @@ body.hed .rvq{opacity:1;transform:none}
 .card:active,.pfc:active,.phs-c:active,.stat.go:active,.hero:active,.pcard:active,.pcol-c:active{transform:scale(.97);opacity:1}
 .tabs a.on svg{animation:fxPop .45s cubic-bezier(.3,1.7,.5,1)}
 @keyframes fxPop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:none}}
-@media(prefers-reduced-motion:reduce){.rvq{opacity:1;transform:none}.rv,.stats .stat::after,.hd h1,.mq-t,.hero .sl.on .th img,.tabs a.on svg{animation:none!important}.mq{overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){.rvq{opacity:1;transform:none}.rv,.stats .stat::after,.hd h1,.hero .sl.on .th img,.tabs a.on svg{animation:none!important}}
 
 /* color por sección: lila, melocotón, azul y verde */
 [data-nav=inicio],[data-nav=portfolio],[data-nav=ajustes],.col[data-col=revision]{--tc:var(--t1);--wc:var(--w1)}
@@ -1134,6 +1133,15 @@ function fxEnter(root){if(FXR.matches||!root)return;
  root.querySelectorAll(".stats .stat b").forEach(b=>fxCount(b))}
 function fxCount(b){const t=b.textContent.trim(),m=t.match(/^([\d.]+)(\s*€)?$/);if(!m)return;const v=+m[1].replace(/\./g,"");if(!v)return;const eu=!!m[2],f=n=>{const x=String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".");return eu?x+" €":x},t0=performance.now(),D=900;
  b.textContent=f(0);const st=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(2,-10*k);b.textContent=k<1?f(v*e):t;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+/* cinta de artistas: avanza sola y se puede deslizar con el dedo; da la vuelta sin fin */
+function mqInit(root){root.querySelectorAll(".mq:not([data-on])").forEach(m=>{m.dataset.on=1;const t=m.querySelector(".mq-t");let pos=0,last=0,hold=false,rt=null;
+ const half=()=>t.scrollWidth/2,wrap=()=>{const h=half();if(!h)return;if(m.scrollLeft>=h)m.scrollLeft-=h;else if(m.scrollLeft<=0)m.scrollLeft+=h};
+ const resume=()=>{clearTimeout(rt);rt=setTimeout(()=>{hold=false;pos=m.scrollLeft},2200)},stop=()=>{hold=true;clearTimeout(rt)};
+ m.addEventListener("touchstart",stop,{passive:true});m.addEventListener("pointerdown",stop);["touchend","touchcancel","pointerup","mouseleave"].forEach(ev=>m.addEventListener(ev,resume,{passive:true}));
+ m.addEventListener("wheel",()=>{stop();resume()},{passive:true});
+ m.addEventListener("scroll",()=>{if(hold){wrap();resume()}},{passive:true});
+ requestAnimationFrame(()=>{m.scrollLeft=1;pos=1});
+ const step=now=>{if(!m.isConnected)return;const dt=last?Math.min(64,now-last):16;last=now;if(!hold&&!FXR.matches&&!document.hidden){pos+=dt*.035;const h=half();if(h&&pos>=h)pos-=h;m.scrollLeft=pos}requestAnimationFrame(step)};requestAnimationFrame(step)})}
 /* Inicio editable: mantener pulsada una sección la levanta y se puede arrastrar (como los iconos del iPhone) */
 let hT=null,hXY=null,hB=null,hY0=0,hDrag=false,hEnd=0,hCy=0,hAS=null;
 function hEnter(){if(document.body.classList.contains("hed"))return;document.body.classList.add("hed");try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}}
@@ -1530,7 +1538,7 @@ function render(keep){
  document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===nav));
  $("#n-rec").textContent=recs().length;{const np=act().filter(p=>!p.rec).length,na=alertsOf().length,e=$("#n-pen");e.textContent=np;e.className="n"+(na?" al":"");e.title=na?na+" aviso"+(na>1?"s":""):""}
  const h=viewHTML(v,true);swOpen=null;
- $("#view").innerHTML=h;initLoops($("#view"));{const vw=$("#view");if(vw.style.transform||vw.style.opacity){vw.style.transition="none";vw.style.transform="";vw.style.opacity=""}}
+ $("#view").innerHTML=h;initLoops($("#view"));mqInit($("#view"));{const vw=$("#view");if(vw.style.transform||vw.style.opacity){vw.style.transition="none";vw.style.transform="";vw.style.opacity=""}}
  $("#view").classList.toggle("anim",!keep&&!swipeBack&&!pushing);
  heroStart();applyBrand();popHide();if(!keep&&!swipeBack)fxEnter($("#view"));
  if(!keep)window.scrollTo(0,hideTop());requestAnimationFrame(nbUpd)}
@@ -1771,7 +1779,7 @@ document.addEventListener("scroll",()=>{tipHide();popHide()},{passive:true});
 document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("[data-tip]")))tipHide()});
 /* gestos táctiles estilo iOS: volver desde el borde, deslizar tarjetas y carrusel, tirar para actualizar, bajar hojas */
 (()=>{let g=null;
- document.addEventListener("touchstart",e=>{if(e.touches.length!==1||pres||reel||swipeBack||document.querySelector(".ov.open"))return;const t=e.touches[0],tg=e.target,j=tg.closest&&tg.closest(".job");g={ed:tg.closest&&tg.closest(".astrip.loop,.hmw,.pcols,.pfbar .chips2")?12:28,x:t.clientX,y:t.clientY,t:Date.now(),j:j&&!tg.closest("button")?j:null,h:tg.closest&&tg.closest(".hero.car"),rw:null,m:null,dx:0,dy:0};const rw=tg.closest&&tg.closest("[data-sw]");if(swOpen&&swOpen!==rw){swClose(swOpen);swBlock=Date.now()+600}if(rw&&!tg.closest(".swa")&&matchMedia("(hover:none)").matches){g.rw=rw;g.rx0=+rw.dataset.sx||0}},{passive:true});
+ document.addEventListener("touchstart",e=>{if(e.touches.length!==1||pres||reel||swipeBack||document.querySelector(".ov.open"))return;const t=e.touches[0],tg=e.target,j=tg.closest&&tg.closest(".job");g={ed:tg.closest&&tg.closest(".astrip.loop,.hmw,.pcols,.pfbar .chips2,.mq")?12:28,x:t.clientX,y:t.clientY,t:Date.now(),j:j&&!tg.closest("button")?j:null,h:tg.closest&&tg.closest(".hero.car"),rw:null,m:null,dx:0,dy:0};const rw=tg.closest&&tg.closest("[data-sw]");if(swOpen&&swOpen!==rw){swClose(swOpen);swBlock=Date.now()+600}if(rw&&!tg.closest(".swa")&&matchMedia("(hover:none)").matches){g.rw=rw;g.rx0=+rw.dataset.sx||0}},{passive:true});
  document.addEventListener("touchmove",e=>{if(!g)return;const t=e.touches[0];g.dx=t.clientX-g.x;g.dy=t.clientY-g.y;const ax=Math.abs(g.dx),ay=Math.abs(g.dy),hz=ax>ay;
   if(g.m===null&&(ax>10||ay>10)){g.m=g.x<g.ed&&g.dx>0&&hz&&prevHash()?"e":g.j&&hz?"s":g.rw&&hz&&(g.dx<0||g.rx0<0)?"r":g.h&&hz?"h":(window.scrollY<=0&&g.dy>0&&!hz?"p":"x");if(g.m==="e"){if(underMake())swipeAnim(false);else g.m="x"}}
   {const now=Date.now();if(g.lt)g.vx=(t.clientX-g.lx)/Math.max(1,now-g.lt);g.lx=t.clientX;g.lt=now}
